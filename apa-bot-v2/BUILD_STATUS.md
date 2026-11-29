@@ -1,16 +1,18 @@
 # APA Bot V2 — Build Status and Handoff
 
 Last updated: 2026-11-29
-Version: 0.1.0-draft
+Version: 0.2.0-draft
 Branch: apa-bot-v2-foundation
 Base: main
+Current review: Draft PR #139 (open, not merged)
 
 ## Current state
 - [x] Isolated feature branch created.
 - [x] Operating constitution drafted.
 - [x] Validation and failure rules drafted.
-- [ ] Final structured-data schema.
-- [ ] Automated schema validator.
+- [x] Draft JSON Schema v1.0.0 added.
+- [x] Electrical Circuits example record added with unverified facts explicitly pending.
+- [ ] Schema validator and automated tests.
 - [ ] PDF intake/integrity inspection.
 - [ ] PDF page/text/preview inspection.
 - [ ] Electrical Circuits source PDF reviewed.
@@ -27,7 +29,12 @@ See BOT_CONSTITUTION.md. No direct default-branch writes, merge or deployment by
 
 ## Pilot
 Year 6 Science — Electrical Circuits.
-Existing page and asset paths are known from prior read-only review, but PDF contents, answer-key status, page count, hash, curriculum code validity and actual alignment remain unverified until the source PDF is inspected.
+Known source paths:
+- Page: pages/year-6-science-electrical-circuits.html
+- PDF: worksheets/year-6/science/year6-electrical-circuits-worksheet-free-printable-australia-colour.pdf
+- Preview: worksheets/year-6/science/previews/year6-electrical-circuits-worksheet-free-printable-australia-colour.png
+
+The example record is a draft data fixture, not verified content. PDF contents, answer-key status, page count, hash, curriculum code validity and actual alignment remain unverified until the exact source PDF and authoritative curriculum source are inspected.
 
 ## New-session handoff
 At every new work session:
@@ -37,4 +44,5 @@ At every new work session:
 4. Resume only from verified repository state; never rely on chat memory alone.
 
 ## Change log
-- 2026-11-29: Created isolated branch and initial operating, validation and handoff documents. No APA production pages/assets/scripts/workflows intentionally modified. No PR created, no merge, no deployment.
+- 2026-11-29: Created isolated branch and initial operating, validation and handoff documents.
+- 2026-11-29: Added draft JSON Schema and pending-evidence Electrical Circuits fixture. PR #139 exists and remains open as Draft. No production page, PDF, preview, script, workflow, CSS, sitemap or analytics file changed. No merge or deployment.
