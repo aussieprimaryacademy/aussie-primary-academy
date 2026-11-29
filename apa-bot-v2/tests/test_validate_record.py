@@ -2,6 +2,7 @@
 
 import copy
 import json
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -17,17 +18,24 @@ class WorksheetRecordValidatorTests(unittest.TestCase):
     def setUpClass(cls):
         cls.record = json.loads(FIXTURE.read_text(encoding="utf-8"))
 
+    def validate_mutation(self, record):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "record.json"
+            path.write_text(json.dumps(record), encoding="utf-8")
+            return validate(SCHEMA, path)
+
     def test_schema_and_pending_pilot_fixture_validate(self):
         self.assertEqual(validate(SCHEMA, FIXTURE), [])
 
-    def test_missing_required_field_fails(self):
+    def test_missing_required_field_fails_schema_validation(self):
         record = copy.deepcopy(self.record)
         del record["identity"]["title"]
-        errors = semantic_errors(record)
-        self.assertEqual(errors, [])
-        # Full schema validation is exercised by the CLI against the fixture;
-        # this assertion documents the semantic layer's separation of duties.
-        self.assertNotIn("identity.title", record)
+        self.assertTrue(any("title" in item for item in self.validate_mutation(record)))
+
+    def test_unknown_field_fails_schema_validation(self):
+        record = copy.deepcopy(self.record)
+        record["unexpected_field"] = "not allowed"
+        self.assertTrue(any("unexpected_field" in item for item in self.validate_mutation(record)))
 
     def test_verified_claim_without_evidence_fails(self):
         record = copy.deepcopy(self.record)
