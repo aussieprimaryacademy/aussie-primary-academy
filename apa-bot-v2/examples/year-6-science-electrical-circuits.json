@@ -1,0 +1,216 @@
+{
+  "schema_version": "1.0.0",
+  "resource_id": "year-6-science-electrical-circuits",
+  "record_status": "draft",
+  "identity": {
+    "title": "Electrical Circuits Worksheet",
+    "slug": "year-6-science-electrical-circuits",
+    "year_level": "Year 6",
+    "subject": "Science",
+    "strand": "Physical Sciences",
+    "topic": "Electrical Circuits",
+    "region": "Australia",
+    "language": "en-AU"
+  },
+  "curriculum": {
+    "framework": "Australian Curriculum",
+    "version": "9.0",
+    "codes": [
+      "AC9S6U03"
+    ],
+    "code_verification": {
+      "status": "pending",
+      "evidence": [
+        {
+          "source_type": "existing_page",
+          "reference": "pages/year-6-science-electrical-circuits.html",
+          "claim": "The existing landing page displays AC9S6U03; this is not independent curriculum verification.",
+          "page": null,
+          "checked_at": null
+        }
+      ],
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "notes": "Code validity and descriptor must be checked against an authoritative Australian Curriculum source."
+    },
+    "alignment_verification": {
+      "status": "pending",
+      "evidence": [],
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "notes": "Actual worksheet PDF has not yet been inspected."
+    },
+    "descriptor": null,
+    "disclaimer_required": true
+  },
+  "learning": {
+    "learning_intentions": [],
+    "success_criteria": [],
+    "skills": [],
+    "vocabulary": [],
+    "misconceptions": [],
+    "verification": {
+      "status": "pending",
+      "evidence": [
+        {
+          "source_type": "existing_page",
+          "reference": "pages/year-6-science-electrical-circuits.html",
+          "claim": "Existing page contains learning-intention and skills statements; they remain unverified against the source PDF.",
+          "page": null,
+          "checked_at": null
+        }
+      ],
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "notes": "Do not promote existing page claims to verified worksheet facts."
+    }
+  },
+  "assets": {
+    "pdf_path": "worksheets/year-6/science/year6-electrical-circuits-worksheet-free-printable-australia-colour.pdf",
+    "preview_path": "worksheets/year-6/science/previews/year6-electrical-circuits-worksheet-free-printable-australia-colour.png",
+    "file_size_bytes": null,
+    "page_count": null,
+    "sha256": null,
+    "integrity_verification": {
+      "status": "pending",
+      "evidence": [],
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "notes": "Source PDF not yet inspected."
+    },
+    "preview_verification": {
+      "status": "pending",
+      "evidence": [],
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "notes": "Preview not yet visually verified against source PDF."
+    },
+    "answer_key": {
+      "present": null,
+      "page_numbers": [],
+      "verification": {
+        "status": "pending",
+        "evidence": [],
+        "reviewed_by": null,
+        "reviewed_at": null,
+        "notes": "Do not infer answer-key presence from the landing page."
+      }
+    }
+  },
+  "worksheet_content": {
+    "question_count": null,
+    "question_types": [],
+    "sample_questions": [],
+    "content_verification": {
+      "status": "pending",
+      "evidence": [],
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "notes": "PDF content not yet inspected."
+    }
+  },
+  "progression": {
+    "prerequisites": [],
+    "next_skills": [],
+    "related_resource_ids": [],
+    "verification": {
+      "status": "pending",
+      "evidence": [],
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "notes": "Related resources must be verified before linking."
+    }
+  },
+  "differentiation": {
+    "support": null,
+    "core": null,
+    "extension": null,
+    "verification": {
+      "status": "pending",
+      "evidence": [
+        {
+          "source_type": "existing_page",
+          "reference": "pages/year-6-science-electrical-circuits.html",
+          "claim": "Existing page includes differentiation suggestions; they are not yet verified against worksheet tasks.",
+          "page": null,
+          "checked_at": null
+        }
+      ],
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "notes": "Review after PDF inspection."
+    }
+  },
+  "page_content": {
+    "description": "Investigate how electricity flows in simple circuits and explore everyday electrical systems with a Year 6 Science worksheet.",
+    "teacher_notes": null,
+    "parent_notes": null,
+    "faqs": [],
+    "source_claims_verification": {
+      "status": "pending",
+      "evidence": [
+        {
+          "source_type": "existing_page",
+          "reference": "pages/year-6-science-electrical-circuits.html",
+          "claim": "Description copied from existing page for audit reference only; not verified against source PDF.",
+          "page": null,
+          "checked_at": null
+        }
+      ],
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "notes": "Existing page also contains FAQ claims that require PDF review."
+    }
+  },
+  "seo": {
+    "title": null,
+    "meta_description": null,
+    "canonical_url": "https://aussieprimaryacademy.github.io/aussie-primary-academy/pages/year-6-science-electrical-circuits.html",
+    "indexability": "pending",
+    "verification": {
+      "status": "pending",
+      "evidence": [
+        {
+          "source_type": "existing_page",
+          "reference": "pages/year-6-science-electrical-circuits.html",
+          "claim": "Canonical URL copied from existing page; current SEO state must be rechecked before generation.",
+          "page": null,
+          "checked_at": null
+        }
+      ],
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "notes": "SEO fields are not approved for regeneration."
+    }
+  },
+  "qa": {
+    "overall_status": "NOT_RUN",
+    "checks": [
+      {
+        "check_id": "source_pdf_integrity",
+        "status": "NOT_RUN",
+        "severity": "critical",
+        "evidence": [],
+        "message": "Source PDF has not been inspected.",
+        "next_action": "Inspect the exact PDF and calculate size, page count and SHA-256."
+      },
+      {
+        "check_id": "curriculum_alignment",
+        "status": "NOT_RUN",
+        "severity": "critical",
+        "evidence": [],
+        "message": "Code and task alignment remain unverified.",
+        "next_action": "Verify the code and compare descriptor with actual worksheet tasks."
+      }
+    ],
+    "reviewer": null,
+    "reviewed_at": null
+  },
+  "publication": {
+    "release_status": "not_approved",
+    "version": "0.1.0",
+    "created_at": null,
+    "updated_at": null,
+    "owner_approved": false
+  }
+}
