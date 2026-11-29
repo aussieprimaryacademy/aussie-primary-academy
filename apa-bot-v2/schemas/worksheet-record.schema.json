@@ -712,7 +712,7 @@
           "format": "date-time"
         },
         "owner_approved": {
-          "const": false
+          "type": "boolean"
         }
       }
     }
