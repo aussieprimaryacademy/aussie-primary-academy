@@ -145,6 +145,9 @@ def page_for_pdf(path: Path, level: str) -> str:
         "years-1-2-school-swimming-preparation-reflection-pack-free-printable": "pages/free-printable-years-1-2-school-swimming-preparation-reflection-pack-worksheet.html",
         "years-3-6-my-school-year-memory-book-free-printable": "pages/free-printable-years-3-6-my-school-year-memory-book-worksheet.html",
         "years-3-6-school-swimming-preparation-reflection-pack-free-printable": "pages/free-printable-years-3-6-school-swimming-preparation-reflection-pack-worksheet.html",
+        "foundation_summer_school_holiday_learning_pack": "pages/foundation-summer-school-holiday-learning-pack-free-printable.html",
+        "year_1_summer_school_holiday_learning_pack": "pages/year-1-summer-school-holiday-learning-pack-free-printable.html",
+        "year_2_summer_school_holiday_learning_pack": "pages/year-2-summer-school-holiday-learning-pack-free-printable.html",
     }
     if path.stem.lower() in curated: return curated[path.stem.lower()]
     name = path.stem
