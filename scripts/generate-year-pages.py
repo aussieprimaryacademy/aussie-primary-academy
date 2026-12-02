@@ -7,7 +7,7 @@ relevant subject sections so the subject navigation remains meaningful.
 from html import escape
 from pathlib import Path
 import re
-from worksheet_page_paths import resolve_page_path
+from worksheet_page_paths import resolve_page_path, page_matches_pdf, page_is_indexable
 
 ROOT = Path(__file__).resolve().parent.parent
 W = ROOT / "worksheets"
@@ -47,6 +47,16 @@ def subject_for(p: Path) -> str:
 
 def page_for_pdf(p: Path, level: str) -> str:
     name = p.stem
+    curated_summer_pages = {
+        "foundation_summer_school_holiday_learning_pack": "pages/foundation-summer-school-holiday-learning-pack-free-printable.html",
+        "year_1_summer_school_holiday_learning_pack": "pages/year-1-summer-school-holiday-learning-pack-free-printable.html",
+        "year_2_summer_school_holiday_learning_pack": "pages/year-2-summer-school-holiday-learning-pack-free-printable.html",
+    }
+    curated_path = curated_summer_pages.get(name.lower())
+    if curated_path:
+        candidate = ROOT / curated_path
+        if candidate.is_file() and page_matches_pdf(candidate, p, ROOT) and page_is_indexable(candidate, ROOT):
+            return curated_path
     clean = re.sub(r"^(us|usa)-", "", name, flags=re.I)
     clean = re.sub(r"^(grade|year)-?\d+-", "", clean, flags=re.I)
     clean = re.sub(r"^(math|maths|ela|english|science)-", "", clean, flags=re.I)
