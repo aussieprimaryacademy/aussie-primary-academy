@@ -582,3 +582,30 @@ footer a:hover{ color:#fff; text-decoration:underline; }
   .action-row .btn{width:100%;justify-content:center}
   .card-actions .btn{flex:1 1 100%;justify-content:center}
 }
+
+
+/* Homeschooling hub: keep learning and state-information tables usable on small screens. */
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 1rem 0;
+}
+
+.table-scroll table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+}
+
+.table-scroll th,
+.table-scroll td {
+  padding: .75rem;
+  border: 1px solid var(--lavender-soft);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table-scroll thead th {
+  background: var(--lavender-pale);
+}
