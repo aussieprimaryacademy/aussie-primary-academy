@@ -113,6 +113,9 @@
     .state-card h3 { margin-top:0; }
     .state-card p:last-child { margin-bottom:0; }
     .step-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+    .evidence-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-top:1rem; }
+    .evidence-card { border-radius:16px; padding:1rem 1.1rem; background:#f8f4fb; border:1px solid rgba(205,180,219,.6); }
+    .evidence-card p:last-child { margin-bottom:0; }
     .step-card { border-radius:14px; padding:1rem; background:#f7f5fb; border:1px solid rgba(100,70,130,.12); }
     .step-card p:last-child { margin-bottom:0; }
     .important-note { border-left:5px solid #e3b341; background:#fff9e9; border-radius:12px; padding:1rem 1.15rem; }
@@ -120,7 +123,7 @@
     .faq-list details { border-bottom:1px solid rgba(51,51,51,.12); padding:.9rem 0; }
     .faq-list summary { font-weight:700; cursor:pointer; }
     .faq-list details p { margin:.7rem 0 0; }
-    @media (max-width:680px) { .state-grid,.step-grid { grid-template-columns:1fr; } }
+    @media (max-width:680px) { .state-grid,.step-grid,.evidence-grid { grid-template-columns:1fr; } }
   </style>
 </head>
 <body>
