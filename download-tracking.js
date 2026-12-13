@@ -4,13 +4,14 @@
   function contextFor(link, href) {
     const path = location.pathname;
     const combined = path + " " + href;
+    const isWordAdventures = /word-adventures/i.test(combined);
     const yearMatch = combined.match(/(?:foundation|year[-_ ]?([1-6]))/i);
     const yearLevel = /foundation/i.test(combined) ? "Foundation" :
       (yearMatch && yearMatch[1] ? "Year " + yearMatch[1] : "unknown");
     const subjectMatch = combined.match(/(?:^|[/_-])(maths?|english|science|phonics|reading|writing)(?:[/_-]|$)/i);
     return {
-      year_level: yearLevel,
-      subject: subjectMatch ? ({ math: "maths", maths: "maths", phonics: "phonics" }[subjectMatch[1].toLowerCase()] || subjectMatch[1].toLowerCase()) : "unknown",
+      year_level: isWordAdventures ? "Years 4–6" : yearLevel,
+      subject: isWordAdventures ? "english" : (subjectMatch ? ({ math: "maths", maths: "maths", phonics: "phonics" }[subjectMatch[1].toLowerCase()] || subjectMatch[1].toLowerCase()) : "unknown"),
       page_path: path
     };
   }
