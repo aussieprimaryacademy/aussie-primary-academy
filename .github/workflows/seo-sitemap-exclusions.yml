@@ -11,6 +11,7 @@ on:
       - 'scripts/audit-seo.py'
       - 'scripts/validate-sitemap-transition.py'
       - 'scripts/generate-year-pages.py'
+      - 'scripts/expected-sitemap-removals.txt'
       - 'year-*.html'
       - 'foundation.html'
       - '.github/workflows/seo-sitemap-exclusions.yml'
