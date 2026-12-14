@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from worksheet_page_paths import page_matches_pdf, page_is_indexable, resolve_page_path, is_duplicate_pdf_copy, duplicate_pdf_target
+from worksheet_page_paths import page_matches_pdf, page_is_indexable, resolve_page_path, is_duplicate_pdf_copy, duplicate_pdf_target, find_existing_page_for_pdf
 
 GENERATOR_PATH = Path(__file__).with_name("generate-worksheet-index.py")
 GENERATOR_SPEC = importlib.util.spec_from_file_location("generate_worksheet_index", GENERATOR_PATH)
@@ -101,6 +101,30 @@ class WorksheetPagePathTests(unittest.TestCase):
         self.assertEqual(resolved, canonical)
         self.assertFalse(page_is_indexable(alias, self.root))
         self.assertTrue(page_is_indexable(canonical, self.root))
+
+
+    def test_finds_existing_nonstandard_page_only_when_it_links_to_same_pdf(self):
+        pdf = self.make_pdf("year-5/maths/adding-fractions.pdf", b"fraction worksheet")
+        page = self.base_page("year-5-maths-adding-and-subtracting-fractions.html", pdf)
+        found = find_existing_page_for_pdf(pdf, self.root, self.pages)
+        self.assertEqual(found, page.resolve())
+
+    def test_returns_no_landing_page_when_no_exact_pdf_match_exists(self):
+        pdf = self.make_pdf("year-5/maths/adding-fractions.pdf", b"fraction worksheet")
+        self.base_page("unrelated.html", self.make_pdf("year-4/maths/other.pdf", b"other worksheet"))
+        self.assertIsNone(find_existing_page_for_pdf(pdf, self.root, self.pages))
+
+    def test_finds_indexable_canonical_page_not_noindex_alias(self):
+        pdf = self.make_pdf("foundation/maths/part-whole.pdf", b"part whole")
+        canonical = self.base_page("foundation-part-whole.html", pdf)
+        alias = self.pages / "legacy-part-whole.html"
+        alias.write_text(
+            '<html><meta name="robots" content="noindex, follow">'
+            '<link rel="canonical" href="https://aussieprimaryacademy.github.io/aussie-primary-academy/pages/foundation-part-whole.html">'
+            '<a href="../' + pdf.relative_to(self.root).as_posix() + '">Download</a></html>',
+            encoding="utf-8",
+        )
+        self.assertEqual(find_existing_page_for_pdf(pdf, self.root, self.pages), canonical.resolve())
 
     def test_new_unclaimed_pdf_keeps_legacy_slug(self):
         pdf = self.make_pdf("year-3/science/new-topic.pdf", b"new")
