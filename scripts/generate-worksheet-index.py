@@ -190,6 +190,13 @@ def card(path: Path, index: int, colours: dict[str, str] | None = None) -> str:
     region, level, subject = level_and_subject(path.relative_to(WORKSHEETS_DIR))
     title = human_title(path, level, subject)
     skill = skill_for(path, title, subject)
+    stem = path.stem.lower()
+    if "base-and-perpendicular-height-extension" in stem:
+        title = "Base and Perpendicular Height (Year 6 Extension)"
+        skill = "Year 7 Extension"
+    elif "same-area-different-perimeter" in stem:
+        title = "Same Area, Different Perimeter"
+        skill = "Measurement"
     colour = (colours or {}).get(rel, f"c{index % 4 + 1}")
     codes = codes_from_name(path)
     search_text = f"{title} {skill} {level} {subject} {region} {codes} {path.stem}"
