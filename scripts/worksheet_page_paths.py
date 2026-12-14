@@ -101,6 +101,61 @@ def page_is_indexable(page: Path, root: Path) -> bool:
     return canonical is None or canonical.resolve() == page.resolve()
 
 
+
+_PAGE_PDF_INDEX: dict[tuple[str, str], dict[bytes, list[Path]]] = {}
+
+
+def find_existing_page_for_pdf(pdf: Path, root: Path, pages_root: Path) -> Path | None:
+    """Find an existing indexable page that links to this exact PDF content.
+
+    This deliberately returns None when no verified page exists. Callers must
+    then offer the direct PDF download without inventing a landing-page URL.
+    Identical PDF copies may share a page because their SHA-256 content matches.
+    """
+    root = Path(root).resolve()
+    pdf = Path(pdf)
+    if not pdf.is_absolute():
+        pdf = root / pdf
+    pdf = pdf.resolve()
+    pages_root = Path(pages_root)
+    if not pages_root.is_absolute():
+        pages_root = root / pages_root
+    if not pdf.is_file() or not pages_root.is_dir():
+        return None
+
+    cache_key = (str(root), str(pages_root.resolve()))
+    index = _PAGE_PDF_INDEX.get(cache_key)
+    if index is None:
+        index = {}
+        for page in sorted(pages_root.rglob("*.html")):
+            linked = _linked_pdf(page, root)
+            if not linked or not page_is_indexable(page, root):
+                continue
+            digest = hashlib.sha256(linked.read_bytes()).digest()
+            index.setdefault(digest, []).append(page.resolve())
+        _PAGE_PDF_INDEX[cache_key] = index
+
+    digest = hashlib.sha256(pdf.read_bytes()).digest()
+    candidates = index.get(digest, [])
+    if not candidates:
+        return None
+
+    # Prefer the page linked to this exact file; otherwise use a stable path
+    # for a byte-identical duplicate PDF.
+    candidates = sorted(
+        candidates,
+        key=lambda page: (
+            0 if (_linked_pdf(page, root) or Path()).resolve() == pdf else 1,
+            len(page.as_posix()),
+            page.as_posix().lower(),
+        ),
+    )
+    for candidate in candidates:
+        if page_is_indexable(candidate, root) and page_matches_pdf(candidate, pdf, root):
+            return candidate
+    return None
+
+
 def _unique_page(pdf: Path, root: Path, worksheets_root: Path, pages_root: Path) -> Path:
     relative = Path(pdf).resolve().relative_to(Path(worksheets_root).resolve()).with_suffix("").as_posix()
     slug = re.sub(r"[^a-z0-9]+", "-", relative.lower()).strip("-")
