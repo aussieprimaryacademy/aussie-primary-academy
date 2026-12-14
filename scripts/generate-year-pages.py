@@ -96,12 +96,25 @@ def card(p: Path, level: str, i: int, colours: dict[str, str] | None = None) -> 
     title=title_for(p,level,subject)
     code=(re.search(r"ac9[a-z0-9]+",p.stem,re.I) or [None])[0]
     badge=f"{code.upper()} · Australian Curriculum V9.0" if code else "Free printable PDF"
+    tag=f"{subject} · Free PDF"
+    description=f"Printable {level} {subject} practice worksheet."
+    stem=p.stem.lower()
+    if "base-and-perpendicular-height-extension" in stem:
+        title="Base and Perpendicular Height — Year 6 Extension"
+        tag="Year 6 Extension · Introductory Year 7"
+        badge="AC9M7M01 · Year 7 content · Extension practice"
+        description="Identify a triangle's chosen base and matching perpendicular height, including heights that fall outside the triangle."
+    elif "same-area-different-perimeter" in stem:
+        title="Same Area, Different Perimeter"
+        tag="Measurement · AC9M6M02"
+        badge="AC9M6M02 · Australian Curriculum v9.0 · Answers included"
+        description="Compare rectangles with equal areas but different perimeters, then solve practical fencing and edging problems."
     colour=(colours or {}).get(rel, f"c{i%4+1}")
     return (
       f'        <li class="wcard auto-year-card"><div class="thumb {colour}">{escape(level)} · {escape(subject)}</div>'
-      f'<div class="body"><p class="tag">{escape(subject)} · Free PDF</p><h3>{escape(title)}</h3>'
+      f'<div class="body"><p class="tag">{escape(tag)}</p><h3>{escape(title)}</h3>'
       f'<span class="curriculum-badge">{escape(badge)}</span>'
-      f'<p class="card-desc">Printable {escape(level)} {escape(subject)} practice worksheet.</p>'
+      f'<p class="card-desc">{escape(description)}</p>'
       f'<p class="card-actions"><a class="btn btn-secondary btn-sm" href="{escape(page_for_pdf(p,level),quote=True)}">View Worksheet</a> '
       f'<a class="btn btn-primary btn-sm" href="{escape(rel,quote=True)}" download>⬇ Download PDF</a></p></div></li>'
     )

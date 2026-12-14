@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
-"""Read-only sitemap audit: distinguish hard exclusions from review signals."""
+"""Read-only sitemap audit: distinguish canonical exclusions from review signals."""
 from collections import defaultdict
 from html.parser import HTMLParser
 from pathlib import Path
+import importlib.util
 import re
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://aussieprimaryacademy.github.io/aussie-primary-academy/"
 SITEMAP = ROOT / "sitemap.xml"
+SPEC = importlib.util.spec_from_file_location("sitemap_generator", ROOT / "scripts" / "generate-sitemap.py")
+GENERATOR = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(GENERATOR)
 EXCLUDED_NAMES = {"404.html", "email-thank-you.html", "google99305cdd54a8d1be.html"}
 EXCLUDED_DIRS = {".git", ".github", "scripts", "assets", "css", "js"}
 
@@ -82,7 +86,10 @@ def main():
                 )
             else:
                 text_seen[normalized] = rel.as_posix()
-        eligible.append(path)
+        if GENERATOR.canonical_elsewhere(path, root=ROOT):
+            hard_exclusions["canonical points to another live on-site page"].append(rel.as_posix())
+        else:
+            eligible.append(path)
 
     sitemap_root = ET.parse(SITEMAP).getroot()
     ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
