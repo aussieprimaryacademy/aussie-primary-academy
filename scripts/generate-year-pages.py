@@ -47,12 +47,14 @@ def subject_for(p: Path) -> str:
 
 def page_for_pdf(p: Path, level: str) -> str:
     name = p.stem
-    curated_summer_pages = {
+    curated_pages = {
         "foundation_summer_school_holiday_learning_pack": "pages/foundation-summer-school-holiday-learning-pack-free-printable.html",
         "year_1_summer_school_holiday_learning_pack": "pages/year-1-summer-school-holiday-learning-pack-free-printable.html",
         "year_2_summer_school_holiday_learning_pack": "pages/year-2-summer-school-holiday-learning-pack-free-printable.html",
+        "year-6-maths-same-area-different-perimeter-worksheet-ac9m6m02-free-printable-colour": "pages/year-6-maths-same-area-different-perimeter.html",
+        "year-6-maths-base-and-perpendicular-height-extension-worksheet-ac9m7m01-free-printable-colour": "pages/year-6-extension-base-and-perpendicular-height.html",
     }
-    curated_path = curated_summer_pages.get(name.lower())
+    curated_path = curated_pages.get(name.lower())
     if curated_path:
         candidate = ROOT / curated_path
         if candidate.is_file() and page_matches_pdf(candidate, p, ROOT) and page_is_indexable(candidate, ROOT):

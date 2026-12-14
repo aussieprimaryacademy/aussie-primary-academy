@@ -148,8 +148,14 @@ def page_for_pdf(path: Path, level: str) -> str:
         "foundation_summer_school_holiday_learning_pack": "pages/foundation-summer-school-holiday-learning-pack-free-printable.html",
         "year_1_summer_school_holiday_learning_pack": "pages/year-1-summer-school-holiday-learning-pack-free-printable.html",
         "year_2_summer_school_holiday_learning_pack": "pages/year-2-summer-school-holiday-learning-pack-free-printable.html",
+        "year-6-maths-same-area-different-perimeter-worksheet-ac9m6m02-free-printable-colour": "pages/year-6-maths-same-area-different-perimeter.html",
+        "year-6-maths-base-and-perpendicular-height-extension-worksheet-ac9m7m01-free-printable-colour": "pages/year-6-extension-base-and-perpendicular-height.html",
     }
-    if path.stem.lower() in curated: return curated[path.stem.lower()]
+    curated_path = curated.get(path.stem.lower())
+    if curated_path:
+        candidate = ROOT / curated_path
+        if candidate.is_file() and page_matches_pdf(candidate, path, ROOT) and page_is_indexable(candidate, ROOT):
+            return curated_path
     name = path.stem
     clean = re.sub(r"^(us|usa)-", "", name, flags=re.I)
     clean = re.sub(r"^(grade|year)-?\d+-", "", clean, flags=re.I)

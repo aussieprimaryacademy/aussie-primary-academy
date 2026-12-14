@@ -1,6 +1,6 @@
 name: Generate Sitemap
 
-# Automatic runs are disabled. Run manually from the Actions tab when required.
+# Regenerate only the generated catalogue, year-level cards and sitemap after relevant content changes.
 on:
   push:
     branches:
@@ -10,9 +10,12 @@ on:
       - 'pages/**'
       - 'blog/**'
       - 'worksheets/**'
-      - 'scripts/**'
+      - 'scripts/generate-sitemap.py'
+      - 'scripts/generate-worksheet-index.py'
+      - 'scripts/generate-year-pages.py'
+      - 'scripts/worksheet_page_paths.py'
+      - 'scripts/expected-sitemap-removals.txt'
       - 'sitemap.xml'
-      - 'robots.txt'
       - '.github/workflows/generate-sitemap.yml'
   workflow_dispatch:
 
@@ -41,10 +44,7 @@ jobs:
           python-version: '3.12'
 
       - name: Validate generators
-        run: python -m py_compile scripts/generate-sitemap.py scripts/generate-worksheet-index.py scripts/generate-year-pages.py scripts/update-worksheet-language.py scripts/validate-sitemap-transition.py scripts/update-navigation-links.py scripts/add-related-worksheet-links.py scripts/worksheet_page_paths.py
-
-      - name: Test related worksheet subject and year-level classification
-        run: python -m unittest discover -s scripts -p 'test_add_related_worksheet_links.py'
+        run: python -m py_compile scripts/generate-sitemap.py scripts/generate-worksheet-index.py scripts/generate-year-pages.py scripts/validate-sitemap-transition.py scripts/worksheet_page_paths.py
 
       - name: Test worksheet page-path collision handling
         run: python -m unittest discover -s scripts -p 'test_worksheet_page_paths.py'
@@ -62,23 +62,11 @@ jobs:
           print(f"Previous sitemap URL count: {len(urls)}")
           PY
 
-      - name: Set worksheet page language by resource region
-        run: python scripts/update-worksheet-language.py
-
-      - name: Update navigation links to dedicated hubs
-        run: python scripts/update-navigation-links.py
-
-      - name: Add related worksheet modules to generated pages
-        run: python scripts/add-related-worksheet-links.py
-
       - name: Generate worksheet index
         run: python scripts/generate-worksheet-index.py
 
       - name: Generate year pages
         run: python scripts/generate-year-pages.py
-
-      - name: Ensure site analytics and PDF click tracking
-        run: python scripts/ensure-site-analytics.py
 
       - name: Generate sitemap
         run: python scripts/generate-sitemap.py
