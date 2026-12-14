@@ -26,8 +26,8 @@ jobs:
   audit:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Generate catalogue, year-level cards and sitemap in the audit workspace
@@ -38,7 +38,7 @@ jobs:
       - name: Run whole-site audit against generated website output
         run: python scripts/audit-site.py
       - name: Upload reports
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: apa-whole-site-audit
           path: |
