@@ -4,7 +4,7 @@
 from html import escape
 from pathlib import Path
 import re
-from worksheet_page_paths import resolve_page_path, page_matches_pdf, page_is_indexable, same_pdf_content, duplicate_pdf_target
+from worksheet_page_paths import page_matches_pdf, page_is_indexable, same_pdf_content, duplicate_pdf_target, find_existing_page_for_pdf
 
 ROOT = Path(__file__).resolve().parent.parent
 WORKSHEETS_DIR = ROOT / "worksheets"
@@ -137,7 +137,7 @@ def codes_from_name(path: Path) -> str:
     return " ".join(dict.fromkeys(found))
 
 
-def page_for_pdf(path: Path, level: str) -> str:
+def page_for_pdf(path: Path, level: str) -> str | None:
     """Return the exact individual worksheet page path used by generate-worksheet-pages.py."""
     curated = {
         "year-6-secondary-school-transition-workbook-free-printable": "pages/free-printable-secondary-school-transition-workbook-worksheet.html",
@@ -169,9 +169,10 @@ def page_for_pdf(path: Path, level: str) -> str:
         slug = f"{level_slug}-{slug}"
     page_name = f"free-printable-{slug}-worksheet.html"
     page_name = page_name.replace("-worksheet-worksheet.html", "-worksheet.html")
-    base_page = ROOT / "pages" / page_name
-    resolved_page = resolve_page_path(path, base_page, ROOT, WORKSHEETS_DIR, ROOT / "pages")
-    return resolved_page.relative_to(ROOT).as_posix()
+    # Only expose a View Worksheet link when an existing indexable page is
+    # verified to serve this exact PDF (or byte-identical PDF content).
+    existing_page = find_existing_page_for_pdf(path, ROOT, ROOT / "pages")
+    return existing_page.relative_to(ROOT).as_posix() if existing_page else None
 
 
 def existing_card_colours(text: str) -> dict[str, str]:
@@ -209,6 +210,11 @@ def card(path: Path, index: int, colours: dict[str, str] | None = None) -> str:
         or "bushfires-floods-extreme-weather-workbook-year-5-6" in stem
     )
     end_of_year_attr = ' data-end-of-year="true"' if is_end_of_year else ""
+    page_path = page_for_pdf(path, level)
+    view_link = (
+        f'<a class="btn btn-secondary btn-sm" href="{escape(page_path, quote=True)}">View Worksheet</a> '
+        if page_path else ""
+    )
     return (
         '      <li class="wcard auto-worksheet-card" '
         f'data-region="{escape(region, quote=True)}" '
@@ -221,7 +227,7 @@ def card(path: Path, index: int, colours: dict[str, str] | None = None) -> str:
         '<div class="body">'
         f'<p class="tag">{escape(region)} · {escape(skill)} · Free PDF</p>'
         f'<h3>{escape(title)}</h3>'
-        f'<p class="card-actions"><a class="btn btn-secondary btn-sm" href="{escape(page_for_pdf(path, level), quote=True)}">View Worksheet</a> '
+        f'<p class="card-actions">{view_link}'
         f'<a class="btn btn-primary btn-sm" href="{escape(rel, quote=True)}" download target="_blank" rel="noopener">⬇ Download PDF</a></p>'
         '</div></li>'
     )
@@ -537,8 +543,9 @@ def main() -> None:
     paths = []
     for path in candidate_paths:
         _, level, _ = level_and_subject(path.relative_to(WORKSHEETS_DIR))
-        page_file = ROOT / page_for_pdf(path, level)
-        duplicate_target = duplicate_pdf_target(path, page_file, ROOT)
+        page_rel = page_for_pdf(path, level)
+        page_file = ROOT / page_rel if page_rel else None
+        duplicate_target = duplicate_pdf_target(path, page_file, ROOT) if page_file else None
         if duplicate_target:
             print(
                 "Skipping duplicate PDF copy: "
@@ -565,20 +572,23 @@ def main() -> None:
         for path in paths:
             _, level, _ = level_and_subject(path.relative_to(WORKSHEETS_DIR))
             page_rel = page_for_pdf(path, level)
-            page_file = ROOT / page_rel
-            if not page_file.is_file():
-                raise SystemExit(f"ERROR: individual worksheet page is missing: {page_rel} <- {path.relative_to(ROOT)}")
-            if not page_matches_pdf(page_file, path, ROOT):
-                raise SystemExit(f"ERROR: worksheet page links to a different PDF: {page_rel} <- {path.relative_to(ROOT)}")
-            if not page_is_indexable(page_file, ROOT):
-                raise SystemExit(f"ERROR: worksheet card points to a noindex or non-canonical page: {page_rel} <- {path.relative_to(ROOT)}")
-            previous = page_owners.get(page_rel)
-            if previous and not same_pdf_content(previous, path):
-                raise SystemExit(
-                    f"ERROR: different PDFs share one worksheet page: {page_rel} "
-                    f"({previous.relative_to(ROOT)} and {path.relative_to(ROOT)})"
-                )
-            page_owners[page_rel] = path
+            if page_rel:
+                page_file = ROOT / page_rel
+                if not page_file.is_file():
+                    raise SystemExit(f"ERROR: individual worksheet page is missing: {page_rel} <- {path.relative_to(ROOT)}")
+                if not page_matches_pdf(page_file, path, ROOT):
+                    raise SystemExit(f"ERROR: worksheet page links to a different PDF: {page_rel} <- {path.relative_to(ROOT)}")
+                if not page_is_indexable(page_file, ROOT):
+                    raise SystemExit(f"ERROR: worksheet card points to a noindex or non-canonical page: {page_rel} <- {path.relative_to(ROOT)}")
+                previous = page_owners.get(page_rel)
+                if previous and not same_pdf_content(previous, path):
+                    raise SystemExit(
+                        f"ERROR: different PDFs share one worksheet page: {page_rel} "
+                        f"({previous.relative_to(ROOT)} and {path.relative_to(ROOT)})"
+                    )
+                page_owners[page_rel] = path
+            else:
+                print(f"Direct-PDF-only card (no verified landing page): {path.relative_to(ROOT)}")
         print(f"Verified {len(paths)} worksheet PDFs against {len(page_owners)} collision-safe landing pages.")
     if 'data-region="USA"' in result:
         raise SystemExit("ERROR: USA Common Core resources must remain in the separate USA collection")
