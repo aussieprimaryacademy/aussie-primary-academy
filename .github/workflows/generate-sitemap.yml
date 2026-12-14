@@ -2,6 +2,18 @@ name: Generate Sitemap
 
 # Automatic runs are disabled. Run manually from the Actions tab when required.
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - '*.html'
+      - 'pages/**'
+      - 'blog/**'
+      - 'worksheets/**'
+      - 'scripts/**'
+      - 'sitemap.xml'
+      - 'robots.txt'
+      - '.github/workflows/generate-sitemap.yml'
   workflow_dispatch:
 
 permissions:
