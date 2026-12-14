@@ -7,7 +7,7 @@ relevant subject sections so the subject navigation remains meaningful.
 from html import escape
 from pathlib import Path
 import re
-from worksheet_page_paths import resolve_page_path, page_matches_pdf, page_is_indexable
+from worksheet_page_paths import page_matches_pdf, page_is_indexable, find_existing_page_for_pdf
 
 ROOT = Path(__file__).resolve().parent.parent
 W = ROOT / "worksheets"
@@ -45,7 +45,7 @@ def subject_for(p: Path) -> str:
         return "English"
     return "Worksheet"
 
-def page_for_pdf(p: Path, level: str) -> str:
+def page_for_pdf(p: Path, level: str) -> str | None:
     name = p.stem
     curated_pages = {
         "foundation_summer_school_holiday_learning_pack": "pages/foundation-summer-school-holiday-learning-pack-free-printable.html",
@@ -59,21 +59,8 @@ def page_for_pdf(p: Path, level: str) -> str:
         candidate = ROOT / curated_path
         if candidate.is_file() and page_matches_pdf(candidate, p, ROOT) and page_is_indexable(candidate, ROOT):
             return curated_path
-    clean = re.sub(r"^(us|usa)-", "", name, flags=re.I)
-    clean = re.sub(r"^(grade|year)-?\d+-", "", clean, flags=re.I)
-    clean = re.sub(r"^(math|maths|ela|english|science)-", "", clean, flags=re.I)
-    clean = re.sub(r"-ccss-[a-z0-9-]+-free-printable$", "", clean, flags=re.I)
-    clean = re.sub(r"-ac9[a-z0-9]+-free-printable$", "", clean, flags=re.I)
-    clean = re.sub(r"-free-printable$", "", clean, flags=re.I)
-    slug = re.sub(r"[^a-z0-9]+", "-", clean.lower()).strip("-")
-    if "school-holiday-learning-pack" in slug or "learning-pack" in slug:
-        level_slug = re.sub(r"[^a-z0-9]+", "-", level.lower()).strip("-")
-        slug = f"{level_slug}-{slug}"
-    page_name = f"free-printable-{slug}-worksheet.html"
-    page_name = page_name.replace("-worksheet-worksheet.html", "-worksheet.html")
-    base_page = ROOT / "pages" / page_name
-    resolved_page = resolve_page_path(p, base_page, ROOT, W, ROOT / "pages")
-    return resolved_page.relative_to(ROOT).as_posix()
+    existing_page = find_existing_page_for_pdf(p, ROOT, ROOT / "pages")
+    return existing_page.relative_to(ROOT).as_posix() if existing_page else None
 
 def existing_card_colours(text: str) -> dict[str, str]:
     """Preserve manually curated thumbnail colours for PDF cards."""
@@ -110,12 +97,17 @@ def card(p: Path, level: str, i: int, colours: dict[str, str] | None = None) -> 
         badge="AC9M6M02 · Australian Curriculum v9.0 · Answers included"
         description="Compare rectangles with equal areas but different perimeters, then solve practical fencing and edging problems."
     colour=(colours or {}).get(rel, f"c{i%4+1}")
+    page_path = page_for_pdf(p, level)
+    view_link = (
+        f'<a class="btn btn-secondary btn-sm" href="{escape(page_path,quote=True)}">View Worksheet</a> '
+        if page_path else ""
+    )
     return (
       f'        <li class="wcard auto-year-card"><div class="thumb {colour}">{escape(level)} · {escape(subject)}</div>'
       f'<div class="body"><p class="tag">{escape(tag)}</p><h3>{escape(title)}</h3>'
       f'<span class="curriculum-badge">{escape(badge)}</span>'
       f'<p class="card-desc">{escape(description)}</p>'
-      f'<p class="card-actions"><a class="btn btn-secondary btn-sm" href="{escape(page_for_pdf(p,level),quote=True)}">View Worksheet</a> '
+      f'<p class="card-actions">{view_link}'
       f'<a class="btn btn-primary btn-sm" href="{escape(rel,quote=True)}" download>⬇ Download PDF</a></p></div></li>'
     )
 
