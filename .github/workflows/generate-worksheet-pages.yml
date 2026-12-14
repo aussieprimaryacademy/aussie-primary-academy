@@ -122,11 +122,19 @@ jobs:
               raise SystemExit(f'{failed} preview(s) failed')
           PY
 
+      - name: Regenerate worksheet catalogue and year-page cards
+        run: |
+          python scripts/generate-worksheet-index.py
+          python scripts/generate-year-pages.py
+          REQUIRE_PAGE_MAP_VALIDATION=1 python scripts/generate-worksheet-index.py
+          python -m py_compile scripts/generate-worksheet-index.py scripts/generate-year-pages.py scripts/worksheet_page_paths.py
+
       - name: Confirm curated page publishing policy
         run: |
           echo "Generic filename-based HTML page generation is disabled."
-          echo "PDF preview generation remains enabled."
-          echo "New indexable pages must be curated and reviewed before commit."
+          echo "PDF previews and catalogue/year-page cards are regenerated."
+          echo "View Worksheet links are emitted only for existing indexable pages verified against exact PDF content."
+          echo "Other resources retain their direct PDF download link."
 
       - name: Validate generated pages and previews
         run: |
@@ -169,13 +177,13 @@ jobs:
 
       - name: Commit generated previews
         run: |
-          if [ -z "$(git status --porcelain -- worksheets)" ]; then
-            echo "No new worksheet previews were needed."
+          if [ -z "$(git status --porcelain -- worksheets worksheets.html year-1.html year-2.html year-3.html year-4.html year-5.html year-6.html)" ]; then
+            echo "No worksheet previews or generated catalogue/year-page updates were needed."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add worksheets/
+          git add worksheets/ worksheets.html year-1.html year-2.html year-3.html year-4.html year-5.html year-6.html
           if git diff --cached --quiet; then
             echo "No staged worksheet asset changes."
             exit 0
