@@ -1,5 +1,6 @@
 """Quality checks for curated End-of-Year pages and their integrations."""
 from pathlib import Path
+import json
 import unittest
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -46,14 +47,17 @@ class EndOfYearPageTests(unittest.TestCase):
             self.assertIn("choose", html)
 
     def test_catalogue_contains_all_five_resource_pages(self):
-        html = (ROOT / "worksheets.html").read_text(encoding="utf-8")
-        for page_name, _, _ in RESOURCES:
-            self.assertIn(page_name, html)
+        entries = json.loads((ROOT / "catalogue-data.json").read_text(encoding="utf-8"))
+        pages = {entry[6] for entry in entries}
+        pdfs = {entry[7] for entry in entries}
+        for page_name, pdf, _ in RESOURCES:
+            self.assertIn(page_name, pages)
+            self.assertIn(pdf, pdfs)
 
     def test_catalogue_drops_removed_grouping_living_things_assets(self):
-        html = (ROOT / "worksheets.html").read_text(encoding="utf-8")
-        self.assertNotIn("free-printable-foundation-science-grouping-living-things-worksheet-ac9sfu01-free-printable-colour-worksheet.html", html)
-        self.assertNotIn("foundation-science-grouping-living-things-worksheet-ac9sfu01-free-printable-colour.pdf", html)
+        data = (ROOT / "catalogue-data.json").read_text(encoding="utf-8")
+        self.assertNotIn("free-printable-foundation-science-grouping-living-things-worksheet-ac9sfu01-free-printable-colour-worksheet.html", data)
+        self.assertNotIn("foundation-science-grouping-living-things-worksheet-ac9sfu01-free-printable-colour.pdf", data)
 
     def test_sitemap_contains_all_five_resource_pages(self):
         sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
@@ -133,7 +137,8 @@ class EndOfYearPageTests(unittest.TestCase):
         self.assertIn("Finish the School Year Strong", (ROOT / "index.html").read_text(encoding="utf-8"))
         catalogue = (ROOT / "worksheets.html").read_text(encoding="utf-8")
         self.assertIn('id="end-of-year-filter"', catalogue)
-        self.assertIn('data-end-of-year="true"', catalogue)
+        entries = json.loads((ROOT / "catalogue-data.json").read_text(encoding="utf-8"))
+        self.assertTrue(any(entry[9] == 1 for entry in entries))
 
     def test_year_level_end_of_year_sections_are_near_top(self):
         for year in range(1, 7):
