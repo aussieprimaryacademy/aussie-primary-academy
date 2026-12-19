@@ -1,14 +1,23 @@
 #!/usr/bin/env python3
-"""Generate the auto-managed worksheet catalogue in worksheets.html."""
+"""Generate the auto-managed worksheet catalogue.
+
+The catalogue page (worksheets.html) stays light: card data is written to
+catalogue-data.json and rendered by JavaScript with the same search and
+filter behaviour. Entry order in the JSON arrays:
+title, level, yearFilter, subject, skill, region, page, pdf, colour,
+endOfYear (1/0), searchExtra (curriculum codes + filename stem).
+"""
 
 from html import escape
 from pathlib import Path
+import json
 import re
 from worksheet_page_paths import page_matches_pdf, page_is_indexable, same_pdf_content, duplicate_pdf_target, find_existing_page_for_pdf
 
 ROOT = Path(__file__).resolve().parent.parent
 WORKSHEETS_DIR = ROOT / "worksheets"
 PAGE = ROOT / "worksheets.html"
+DATA = ROOT / "catalogue-data.json"
 START = "<!-- AUTO-WORKSHEETS:START -->"
 END = "<!-- AUTO-WORKSHEETS:END -->"
 
@@ -178,6 +187,13 @@ def page_for_pdf(path: Path, level: str) -> str | None:
 def existing_card_colours(text: str) -> dict[str, str]:
     """Keep the existing thumbnail colour for each PDF when regenerating cards."""
     colours = {}
+    if DATA.is_file():
+        try:
+            for entry in json.loads(DATA.read_text(encoding="utf-8")):
+                if len(entry) > 8 and entry[7] and entry[8]:
+                    colours[entry[7]] = entry[8]
+        except (ValueError, TypeError):
+            pass
     for line in text.splitlines():
         pdf_match = re.search(r'href="([^"]+\.pdf)"', line, re.I)
         colour_match = re.search(r'<div class="thumb (c[1-4])">', line, re.I)
@@ -186,7 +202,7 @@ def existing_card_colours(text: str) -> dict[str, str]:
     return colours
 
 
-def card(path: Path, index: int, colours: dict[str, str] | None = None) -> str:
+def card_data(path: Path, index: int, colours: dict[str, str] | None = None) -> list:
     rel = path.relative_to(ROOT).as_posix()
     region, level, subject = level_and_subject(path.relative_to(WORKSHEETS_DIR))
     title = human_title(path, level, subject)
@@ -199,42 +215,23 @@ def card(path: Path, index: int, colours: dict[str, str] | None = None) -> str:
         title = "Same Area, Different Perimeter"
         skill = "Measurement"
     colour = (colours or {}).get(rel, f"c{index % 4 + 1}")
-    codes = codes_from_name(path)
-    search_text = f"{title} {skill} {level} {subject} {region} {codes} {path.stem}"
-    year_filter = {"Years 1–2": "Year 1|Year 2", "Years 3–6": "Year 3|Year 4|Year 5|Year 6", "Year 3–4": "Year 3|Year 4", "Year 5–6": "Year 5|Year 6"}.get(level, level)
-    stem = path.stem.lower()
+    search_extra = f"{codes_from_name(path)} {path.stem}".strip()
+    year_filter = {"Years 1\u20132": "Year 1|Year 2", "Years 3\u20136": "Year 3|Year 4|Year 5|Year 6", "Year 3\u20134": "Year 3|Year 4", "Year 5\u20136": "Year 5|Year 6"}.get(level, level)
     is_end_of_year = (
         "end-of-year-worksheets" in path.parts
         or "school-holiday-learning-pack" in stem
         or "water-safety-swimming-workbook-year-3-4" in stem
         or "bushfires-floods-extreme-weather-workbook-year-5-6" in stem
     )
-    end_of_year_attr = ' data-end-of-year="true"' if is_end_of_year else ""
-    page_path = page_for_pdf(path, level)
-    view_link = (
-        f'<a class="btn btn-secondary btn-sm" href="{escape(page_path, quote=True)}">View Worksheet</a> '
-        if page_path else ""
-    )
-    return (
-        '      <li class="wcard auto-worksheet-card" '
-        f'data-region="{escape(region, quote=True)}" '
-        f'data-year="{escape(year_filter, quote=True)}" '
-        f'data-subject="{escape(subject, quote=True)}" '
-        f'data-skill="{escape(skill, quote=True)}"'
-        f'{end_of_year_attr} '
-        f'data-search="{escape(search_text, quote=True)}">'
-        f'<div class="thumb {colour}">{escape(level)} · {escape(subject)}</div>'
-        '<div class="body">'
-        f'<p class="tag">{escape(region)} · {escape(skill)} · Free PDF</p>'
-        f'<h3>{escape(title)}</h3>'
-        f'<p class="card-actions">{view_link}'
-        f'<a class="btn btn-primary btn-sm" href="{escape(rel, quote=True)}" download target="_blank" rel="noopener">⬇ Download PDF</a></p>'
-        '</div></li>'
-    )
+    page_path = page_for_pdf(path, level) or ""
+    return [title, level, year_filter, subject, skill, region, page_path, rel,
+            colour, 1 if is_end_of_year else 0, search_extra]
+
+
+CATALOGUE_SCRIPT = '<script>\n(function () {\n  const list = document.getElementById(\'worksheet-results\');\n  const search = document.getElementById(\'worksheet-search\');\n  const year = document.getElementById(\'worksheet-year\');\n  const subject = document.getElementById(\'worksheet-subject\');\n  const skill = document.getElementById(\'worksheet-skill\');\n  const clear = document.getElementById(\'worksheet-clear-filters\');\n  const searchBtn = document.getElementById(\'worksheet-search-button\');\n  const count = document.getElementById(\'worksheet-results-count\');\n  const empty = document.getElementById(\'worksheet-no-results\');\n  const moreWrap = document.getElementById(\'worksheet-load-more-wrap\');\n  const more = document.getElementById(\'worksheet-load-more\');\n  const chips = Array.from(document.querySelectorAll(\'[data-skill-filter]\'));\n  const endOfYearFilter = document.getElementById(\'end-of-year-filter\');\n  let cards = [];\n  let endOfYearOnly = false;\n  const pageSize = 24;\n  let visibleLimit = pageSize;\n  let searchDebounce = null;\n  let filtersLockedByUser = false;\n  if (!list || !search || !year || !subject || !skill || !clear || !count || !empty || !moreWrap || !more) return;\n  function buildCard(entry) {\n    const title = entry[0], level = entry[1], yearFilter = entry[2], subj = entry[3],\n      skillName = entry[4], region = entry[5], page = entry[6], pdf = entry[7],\n      colour = entry[8], endOfYear = entry[9], searchExtra = entry[10];\n    const li = document.createElement(\'li\');\n    li.className = \'wcard auto-worksheet-card\';\n    li.dataset.region = region;\n    li.dataset.year = yearFilter;\n    li.dataset.subject = subj;\n    li.dataset.skill = skillName;\n    if (endOfYear) li.dataset.endOfYear = \'true\';\n    li.dataset.search = [title, skillName, level, subj, region, searchExtra].join(\' \');\n    const thumb = document.createElement(\'div\');\n    thumb.className = \'thumb \' + colour;\n    thumb.textContent = level + \' · \' + subj;\n    const body = document.createElement(\'div\');\n    body.className = \'body\';\n    const tag = document.createElement(\'p\');\n    tag.className = \'tag\';\n    tag.textContent = region + \' · \' + skillName + \' · Free PDF\';\n    const heading = document.createElement(\'h3\');\n    heading.textContent = title;\n    const actions = document.createElement(\'p\');\n    actions.className = \'card-actions\';\n    if (page) {\n      const view = document.createElement(\'a\');\n      view.className = \'btn btn-secondary btn-sm\';\n      view.href = page;\n      view.textContent = \'View Worksheet\';\n      actions.appendChild(view);\n      actions.appendChild(document.createTextNode(\' \'));\n    }\n    const download = document.createElement(\'a\');\n    download.className = \'btn btn-primary btn-sm\';\n    download.href = pdf;\n    download.setAttribute(\'download\', \'\');\n    download.target = \'_blank\';\n    download.rel = \'noopener\';\n    download.textContent = \'⬇ Download PDF\';\n    actions.appendChild(download);\n    body.appendChild(tag); body.appendChild(heading); body.appendChild(actions);\n    li.appendChild(thumb); li.appendChild(body);\n    li.hidden = true;\n    return li;\n  }\n  function normalise(value) { return (value || \'\').toLowerCase().trim(); }\n  function matches(card) {\n    const query = normalise(search.value);\n    const text = normalise(card.dataset.search || \'\');\n    return (!query || text.includes(query))\n      && (!year.value || (card.dataset.year || "").split("|").includes(year.value))\n      && (!subject.value || card.dataset.subject === subject.value)\n      && (!skill.value || card.dataset.skill === skill.value)\n      && (!endOfYearOnly || card.dataset.endOfYear === \'true\');\n  }\n  function applyFilters(resetLimit = true) {\n    if (resetLimit) visibleLimit = pageSize;\n    const matching = cards.filter(matches);\n    cards.forEach(card => { card.hidden = true; });\n    matching.slice(0, visibleLimit).forEach(card => { card.hidden = false; });\n    count.textContent = matching.length === 1 ? \'Showing 1 worksheet\' : `Showing ${matching.length} worksheets`;\n    empty.hidden = matching.length !== 0;\n    moreWrap.hidden = matching.length <= visibleLimit;\n    more.textContent = `Show more worksheets (${Math.min(pageSize, Math.max(0, matching.length - visibleLimit))})`;\n    chips.forEach(chip => chip.setAttribute(\'aria-pressed\', skill.value === chip.dataset.skillFilter ? \'true\' : \'false\'));\n    if (endOfYearFilter) endOfYearFilter.setAttribute(\'aria-pressed\', endOfYearOnly ? \'true\' : \'false\');\n  }\n  function headerOffset() {\n    const header = document.querySelector(\'header.site\');\n    const h = header ? header.getBoundingClientRect().height : 0;\n    return Math.max(72, Math.round(h + 12));\n  }\n  function scrollToResults() {\n    const firstCard = document.querySelector(\'.auto-worksheet-card:not([hidden])\');\n    const target = firstCard || empty || count || document.getElementById(\'all-worksheet-downloads\');\n    if (!target) return;\n    const top = target.getBoundingClientRect().top + window.pageYOffset - headerOffset();\n    window.scrollTo({ top: Math.max(0, top), behavior: \'smooth\' });\n  }\n  function applyAndScroll(resetLimit = true) {\n    applyFilters(resetLimit);\n    requestAnimationFrame(() => { setTimeout(scrollToResults, 50); });\n  }\n  function runTextSearch() {\n    if (searchDebounce) clearTimeout(searchDebounce);\n    if (!filtersLockedByUser) { year.value = \'\'; subject.value = \'\'; skill.value = \'\'; }\n    applyAndScroll(true);\n  }\n  function onSearchInput() {\n    filtersLockedByUser = false;\n    if (searchDebounce) clearTimeout(searchDebounce);\n    searchDebounce = setTimeout(runTextSearch, 400);\n  }\n  function readQueryFromUrl() {\n    const params = new URLSearchParams(window.location.search);\n    const q = (params.get(\'q\') || \'\').trim();\n    const y = (params.get(\'year\') || \'\').trim();\n    const s = (params.get(\'subject\') || \'\').trim();\n    const sk = (params.get(\'skill\') || \'\').trim();\n    if (q) search.value = q;\n    if (y) { year.value = y; filtersLockedByUser = true; }\n    if (s) {\n      const matchingSubject = Array.from(subject.options).find(option => normalise(option.value) === normalise(s));\n      subject.value = matchingSubject ? matchingSubject.value : s;\n      filtersLockedByUser = true;\n    }\n    if (sk) { skill.value = sk; filtersLockedByUser = true; }\n    return Boolean(q || y || s || sk);\n  }\n  search.addEventListener(\'input\', onSearchInput);\n  search.addEventListener(\'keydown\', (e) => { if (e.key === \'Enter\') { e.preventDefault(); runTextSearch(); } });\n  if (searchBtn) searchBtn.addEventListener(\'click\', runTextSearch);\n  [year, subject, skill].forEach(control => control.addEventListener(\'change\', () => { filtersLockedByUser = true; applyAndScroll(true); }));\n  clear.addEventListener(\'click\', () => {\n    if (searchDebounce) clearTimeout(searchDebounce);\n    search.value = \'\'; year.value = \'\'; subject.value = \'\'; skill.value = \'\';\n    endOfYearOnly = false; filtersLockedByUser = false;\n    if (window.history && window.history.replaceState) window.history.replaceState({}, \'\', window.location.pathname + window.location.hash);\n    applyAndScroll(true); search.focus();\n  });\n  chips.forEach(chip => chip.addEventListener(\'click\', () => {\n    if (searchDebounce) clearTimeout(searchDebounce);\n    skill.value = skill.value === chip.dataset.skillFilter ? \'\' : chip.dataset.skillFilter;\n    filtersLockedByUser = true; applyAndScroll(true);\n  }));\n  more.addEventListener(\'click\', () => { visibleLimit += pageSize; applyFilters(false); });\n  if (endOfYearFilter) endOfYearFilter.addEventListener(\'click\', () => {\n    if (searchDebounce) clearTimeout(searchDebounce);\n    endOfYearOnly = !endOfYearOnly; applyAndScroll(true);\n  });\n  fetch(\'catalogue-data.json\')\n    .then(response => { if (!response.ok) throw new Error(\'Catalogue data failed to load\'); return response.json(); })\n    .then(entries => {\n      const fragment = document.createDocumentFragment();\n      cards = entries.map(entry => { const card = buildCard(entry); fragment.appendChild(card); return card; });\n      list.appendChild(fragment);\n      const skills = [...new Set(cards.map(card => card.dataset.skill).filter(Boolean))].sort((a, b) => a.localeCompare(b));\n      skills.forEach(value => {\n        const option = document.createElement(\'option\');\n        option.value = value; option.textContent = value; skill.appendChild(option);\n      });\n      const hadUrlFilter = readQueryFromUrl();\n      applyFilters();\n      if (hadUrlFilter) requestAnimationFrame(() => { setTimeout(scrollToResults, 60); });\n    })\n    .catch(() => {\n      count.textContent = \'The worksheet catalogue could not load. Please refresh the page.\';\n      empty.hidden = false;\n    });\n})();\n</script>'
 
 
 def generated_section(paths: list[Path], colours: dict[str, str] | None = None) -> str:
-    cards = "\n".join(card(path, index, colours) for index, path in enumerate(paths))
     return f"""{START}
 <style>
 .worksheet-search-button {{ min-height: 48px; white-space: nowrap; }}
@@ -307,9 +304,8 @@ def generated_section(paths: list[Path], colours: dict[str, str] | None = None) 
       <h2 id="all-worksheet-heading">All Worksheet Downloads</h2>
       <p>{len(paths)} free printable PDF worksheets and learning resources currently available.</p>
     </div></div>
-    <ul class="grid-cards" id="worksheet-results">
-{cards}
-    </ul>
+    <ul class="grid-cards" id="worksheet-results"></ul>
+    <noscript><p>Browse worksheets by year level using the links below, or enable JavaScript to search the full catalogue.</p></noscript>
     <div class="worksheet-no-results" id="worksheet-no-results" hidden>
       <strong>No worksheets match those filters.</strong>
       <p>Try a broader search or clear the filters to see all available worksheets.</p>
@@ -320,180 +316,8 @@ def generated_section(paths: list[Path], colours: dict[str, str] | None = None) 
   </div>
 </section>
 
-<script>
-(function () {{
-  const cards = Array.from(document.querySelectorAll('.auto-worksheet-card'));
-  const search = document.getElementById('worksheet-search');
-  const year = document.getElementById('worksheet-year');
-  const subject = document.getElementById('worksheet-subject');
-  const skill = document.getElementById('worksheet-skill');
-  const clear = document.getElementById('worksheet-clear-filters');
-  const searchBtn = document.getElementById('worksheet-search-button');
-  const count = document.getElementById('worksheet-results-count');
-  const empty = document.getElementById('worksheet-no-results');
-  const moreWrap = document.getElementById('worksheet-load-more-wrap');
-  const more = document.getElementById('worksheet-load-more');
-  const chips = Array.from(document.querySelectorAll('[data-skill-filter]'));
-  const endOfYearFilter = document.getElementById('end-of-year-filter');
-  let endOfYearOnly = false;
-  const pageSize = 24;
-  let visibleLimit = pageSize;
-  let searchDebounce = null;
-  let filtersLockedByUser = false;
+""" + CATALOGUE_SCRIPT + f"""
 
-  if (!search || !year || !subject || !skill || !clear || !count || !empty || !moreWrap || !more) {{
-    return;
-  }}
-
-  const skills = [...new Set(cards.map(card => card.dataset.skill).filter(Boolean))].sort((a, b) => a.localeCompare(b));
-  skills.forEach(value => {{
-    const option = document.createElement('option');
-    option.value = value;
-    option.textContent = value;
-    skill.appendChild(option);
-  }});
-
-  function normalise(value) {{ return (value || '').toLowerCase().trim(); }}
-
-  function matches(card) {{
-    const query = normalise(search.value);
-    const text = normalise(card.dataset.search || '');
-    return (!query || text.includes(query))
-      && (!year.value || (card.dataset.year || "").split("|").includes(year.value))
-      && (!subject.value || card.dataset.subject === subject.value)
-      && (!skill.value || card.dataset.skill === skill.value)
-      && (!endOfYearOnly || card.dataset.endOfYear === 'true');
-  }}
-
-  function applyFilters(resetLimit = true) {{
-    if (resetLimit) visibleLimit = pageSize;
-    const matching = cards.filter(matches);
-    cards.forEach(card => {{ card.hidden = true; }});
-    matching.slice(0, visibleLimit).forEach(card => {{ card.hidden = false; }});
-    count.textContent = matching.length === 1 ? 'Showing 1 worksheet' : `Showing ${{matching.length}} worksheets`;
-    empty.hidden = matching.length !== 0;
-    moreWrap.hidden = matching.length <= visibleLimit;
-    more.textContent = `Show more worksheets (${{Math.min(pageSize, Math.max(0, matching.length - visibleLimit))}})`;
-    chips.forEach(chip => chip.setAttribute('aria-pressed', skill.value === chip.dataset.skillFilter ? 'true' : 'false'));
-    if (endOfYearFilter) endOfYearFilter.setAttribute('aria-pressed', endOfYearOnly ? 'true' : 'false');
-  }}
-
-  function headerOffset() {{
-    const header = document.querySelector('header.site');
-    const h = header ? header.getBoundingClientRect().height : 0;
-    return Math.max(72, Math.round(h + 12));
-  }}
-
-  function scrollToResults() {{
-    const firstCard = document.querySelector('.auto-worksheet-card:not([hidden])');
-    const target = firstCard || empty || count || document.getElementById('all-worksheet-downloads');
-    if (!target) return;
-    const top = target.getBoundingClientRect().top + window.pageYOffset - headerOffset();
-    window.scrollTo({{ top: Math.max(0, top), behavior: 'smooth' }});
-  }}
-
-  function applyAndScroll(resetLimit = true) {{
-    applyFilters(resetLimit);
-    requestAnimationFrame(() => {{
-      setTimeout(scrollToResults, 50);
-    }});
-  }}
-
-  function runTextSearch() {{
-    if (searchDebounce) clearTimeout(searchDebounce);
-    if (!filtersLockedByUser) {{
-      year.value = '';
-      subject.value = '';
-      skill.value = '';
-    }}
-    applyAndScroll(true);
-  }}
-
-  function onSearchInput() {{
-    filtersLockedByUser = false;
-    if (searchDebounce) clearTimeout(searchDebounce);
-    searchDebounce = setTimeout(() => {{
-      runTextSearch();
-    }}, 400);
-  }}
-
-  function readQueryFromUrl() {{
-    const params = new URLSearchParams(window.location.search);
-    const q = (params.get('q') || '').trim();
-    const y = (params.get('year') || '').trim();
-    const s = (params.get('subject') || '').trim();
-    const sk = (params.get('skill') || '').trim();
-    if (q) search.value = q;
-    if (y) {{ year.value = y; filtersLockedByUser = true; }}
-    if (s) {{
-      const matchingSubject = Array.from(subject.options).find(option => normalise(option.value) === normalise(s));
-      if (matchingSubject) subject.value = matchingSubject.value;
-      else subject.value = s;
-      filtersLockedByUser = true;
-    }}
-    if (sk) {{ skill.value = sk; filtersLockedByUser = true; }}
-    return Boolean(q || y || s || sk);
-  }}
-
-  search.addEventListener('input', onSearchInput);
-  search.addEventListener('keydown', (e) => {{
-    if (e.key === 'Enter') {{
-      e.preventDefault();
-      runTextSearch();
-    }}
-  }});
-  if (searchBtn) {{
-    searchBtn.addEventListener('click', () => runTextSearch());
-  }}
-
-  [year, subject, skill].forEach(control => {{
-    control.addEventListener('change', () => {{
-      filtersLockedByUser = true;
-      applyAndScroll(true);
-    }});
-  }});
-
-  clear.addEventListener('click', () => {{
-    if (searchDebounce) clearTimeout(searchDebounce);
-    search.value = '';
-    year.value = '';
-    subject.value = '';
-    skill.value = '';
-    endOfYearOnly = false;
-    filtersLockedByUser = false;
-    if (window.history && window.history.replaceState) {{
-      window.history.replaceState({{}}, '', window.location.pathname + window.location.hash);
-    }}
-    applyAndScroll(true);
-    search.focus();
-  }});
-
-  chips.forEach(chip => chip.addEventListener('click', () => {{
-    if (searchDebounce) clearTimeout(searchDebounce);
-    const next = skill.value === chip.dataset.skillFilter ? '' : chip.dataset.skillFilter;
-    skill.value = next;
-    filtersLockedByUser = true;
-    applyAndScroll(true);
-  }}));
-
-  more.addEventListener('click', () => {{ visibleLimit += pageSize; applyFilters(false); }});
-  if (endOfYearFilter) {{
-    endOfYearFilter.addEventListener('click', () => {{
-      if (searchDebounce) clearTimeout(searchDebounce);
-      endOfYearOnly = !endOfYearOnly;
-      applyAndScroll(true);
-    }});
-  }}
-
-  const hadUrlFilter = readQueryFromUrl();
-  applyFilters();
-  if (hadUrlFilter) {{
-    requestAnimationFrame(() => {{
-      setTimeout(scrollToResults, 60);
-    }});
-  }}
-}})();
-</script>
 {END}"""
 
 
@@ -560,11 +384,14 @@ def main() -> None:
         raise SystemExit("ERROR: duplicate worksheet paths found")
     current_page = PAGE.read_text(encoding="utf-8")
     colours = existing_card_colours(current_page)
+    entries = [card_data(path, index, colours) for index, path in enumerate(paths)]
+    DATA.write_text(json.dumps(entries, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     update_page(generated_section(paths, colours))
     result = PAGE.read_text(encoding="utf-8")
+    data_text = DATA.read_text(encoding="utf-8")
     for path in paths:
         rel = path.relative_to(ROOT).as_posix()
-        if f'href="{rel}"' not in result:
+        if f'"{rel}"' not in data_text:
             raise SystemExit(f"ERROR: missing generated link for {rel}")
 
     if __import__("os").getenv("REQUIRE_PAGE_MAP_VALIDATION") == "1":
@@ -590,7 +417,7 @@ def main() -> None:
             else:
                 print(f"Direct-PDF-only card (no verified landing page): {path.relative_to(ROOT)}")
         print(f"Verified {len(paths)} worksheet PDFs against {len(page_owners)} collision-safe landing pages.")
-    if 'data-region="USA"' in result:
+    if any(entry[5] == "USA" for entry in entries):
         raise SystemExit("ERROR: USA Common Core resources must remain in the separate USA collection")
     if "readQueryFromUrl" not in result or "URLSearchParams" not in result:
         raise SystemExit("ERROR: URL query handler missing from generated page")
@@ -602,7 +429,7 @@ def main() -> None:
         raise SystemExit("ERROR: header-offset scroll missing from generated page")
     if "worksheet-year-filter" in result:
         raise SystemExit("ERROR: dead filter IDs still present")
-    print(f"Generated worksheets.html catalogue for {len(paths)} PDFs")
+    print(f"Generated worksheets.html + catalogue-data.json catalogue for {len(paths)} PDFs")
 
 
 if __name__ == "__main__":
