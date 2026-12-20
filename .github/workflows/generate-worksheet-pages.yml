@@ -10,6 +10,8 @@ on:
       - 'worksheets/**'
       - '!worksheets/**/previews/**'
       - 'scripts/generate-worksheet-pages.py'
+      - 'scripts/generate-year-pages.py'
+      - 'scripts/test_generate_year_pages.py'
       - 'scripts/worksheet_page_paths.py'
       - 'scripts/test_worksheet_page_paths.py'
       - '.github/workflows/generate-worksheet-pages.yml'
