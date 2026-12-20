@@ -1,0 +1,51 @@
+import unittest
+from pathlib import Path
+
+from generate_year_pages import attach_downloads_to_manual_card, group_pdf_paths
+
+
+class YearPageWorksheetCardTests(unittest.TestCase):
+    def test_colour_and_standard_variants_are_grouped(self):
+        standard = Path(
+            "worksheets/year-6/maths/"
+            "year-6-maths-categorical-and-numerical-data-ac9m6st01-free-printable-worksheet.pdf"
+        )
+        colour = Path(
+            "worksheets/year-6/maths/"
+            "year-6-maths-categorical-and-numerical-data-worksheet-ac9m6st01-free-printable-colour.pdf"
+        )
+
+        groups = group_pdf_paths([standard, colour], "Year 6")
+
+        self.assertEqual(len(groups), 1)
+        self.assertEqual(set(groups[0]), {standard, colour})
+
+    def test_missing_pdf_variant_is_added_to_existing_curated_card(self):
+        standard = Path(
+            "worksheets/year-6/maths/"
+            "year-6-maths-adding-decimals-ac9m6n04-free-printable-worksheet.pdf"
+        )
+        existing_colour = (
+            "worksheets/year-6/maths/"
+            "year-6-maths-adding-decimals-worksheet-ac9m6n04-free-printable-colour.pdf"
+        )
+        html = (
+            '<ul><li class="wcard"><div class="body">'
+            '<h3>Adding Decimals</h3>'
+            '<p class="card-actions">'
+            f'<a href="{existing_colour}" download>Download PDF</a>'
+            '</p></div></li></ul>'
+        )
+
+        updated, matched = attach_downloads_to_manual_card(
+            html, "Adding Decimals", [standard]
+        )
+
+        self.assertTrue(matched)
+        self.assertIn(standard.as_posix(), updated)
+        self.assertIn("Download Standard PDF", updated)
+        self.assertEqual(updated.count("<h3>Adding Decimals</h3>"), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()
