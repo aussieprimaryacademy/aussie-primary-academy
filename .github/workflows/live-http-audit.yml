@@ -12,6 +12,9 @@ on:
       - 'scripts/audit-live-http.py'
       - '.github/workflows/live-http-audit.yml'
   workflow_dispatch:
+  # Weekly broken-link check: Monday 07:00 Sydney time (Sunday 20:00 UTC).
+  schedule:
+    - cron: '0 20 * * 0'
   workflow_run:
     workflows: ["Deploy static content to Pages"]
     types: [completed]
@@ -19,6 +22,7 @@ on:
 
 permissions:
   contents: read
+  issues: write
 
 concurrency:
   group: apa-live-http-audit
@@ -42,6 +46,7 @@ jobs:
         run: python -m py_compile scripts/audit-live-http.py
 
       - name: Check live HTML and PDF URLs
+        id: audit
         run: python scripts/audit-live-http.py
 
       - name: Upload URL-by-URL evidence
@@ -54,3 +59,30 @@ jobs:
             live-http-audit.csv
           if-no-files-found: warn
           retention-days: 30
+
+      - name: Open or update weekly broken-link issue
+        if: failure() && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Weekly broken-link check: live URLs need attention"
+          body="The weekly live HTML/PDF link audit found problems. See the apa-live-http-audit artifact on run ${{ github.run_id }} for the URL-by-URL list. This issue closes automatically when a weekly check passes."
+          number=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body "$body"
+          else
+            gh issue create --title "$title" --body "$body"
+          fi
+
+      - name: Close weekly broken-link issue when clean
+        if: success() && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Weekly broken-link check: live URLs need attention"
+          number=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue close "$number" --comment "Weekly live link audit passed on run ${{ github.run_id }}; closing automatically."
+          else
+            echo "No open weekly broken-link issue."
+          fi

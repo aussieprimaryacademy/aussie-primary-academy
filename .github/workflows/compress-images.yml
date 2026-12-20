@@ -1,0 +1,58 @@
+name: Compress Images
+
+# Auto-compress the favicon and homepage subject images when they change,
+# using scripts/compress-images.py (already in the repo). The script leaves
+# already-small files untouched, so the bot commit cannot loop. Standard
+# runner only (free/unlimited on this public repository).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'favicon.png'
+      - 'assets/images/home/**'
+      - 'scripts/compress-images.py'
+      - '.github/workflows/compress-images.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  # Share the queue with the other content generators so two GitHub Actions
+  # writers never push at the same time.
+  group: apa-content-generators
+  cancel-in-progress: false
+
+jobs:
+  compress:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v6
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Install Pillow
+        run: pip install pillow
+
+      - name: Compress favicon and homepage images
+        run: python scripts/compress-images.py
+
+      - name: Commit compressed images
+        run: |
+          if [ -z "$(git status --porcelain -- favicon.png assets/images/home)" ]; then
+            echo "Images already optimised; nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add favicon.png assets/images/home
+          git commit -m "Auto-compress favicon and homepage images"
+          git pull --rebase origin main
+          git push origin HEAD:main

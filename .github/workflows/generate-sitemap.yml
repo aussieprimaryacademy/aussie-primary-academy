@@ -16,6 +16,7 @@ on:
       - 'scripts/worksheet_page_paths.py'
       - 'scripts/expected-sitemap-removals.txt'
       - 'sitemap.xml'
+      - 'catalogue-data.json'
       - '.github/workflows/generate-sitemap.yml'
   workflow_dispatch:
 

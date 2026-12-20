@@ -177,13 +177,13 @@ jobs:
 
       - name: Commit generated previews
         run: |
-          if [ -z "$(git status --porcelain -- worksheets worksheets.html year-1.html year-2.html year-3.html year-4.html year-5.html year-6.html)" ]; then
+          if [ -z "$(git status --porcelain -- worksheets worksheets.html catalogue-data.json year-1.html year-2.html year-3.html year-4.html year-5.html year-6.html)" ]; then
             echo "No worksheet previews or generated catalogue/year-page updates were needed."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add worksheets/ worksheets.html year-1.html year-2.html year-3.html year-4.html year-5.html year-6.html
+          git add worksheets/ worksheets.html catalogue-data.json year-1.html year-2.html year-3.html year-4.html year-5.html year-6.html
           if git diff --cached --quiet; then
             echo "No staged worksheet asset changes."
             exit 0

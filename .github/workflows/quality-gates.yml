@@ -1,0 +1,44 @@
+name: APA Quality Gates
+
+# Changed-page gates: title/meta length, canonical, H1 and JSON-LD parse on
+# only the HTML files a pull request touches. Whole-site checks already run
+# in APA Whole-Site Audit and APA SEO PR Validation. Standard runner only
+# (free/unlimited on this public repository; never select a larger runner).
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '*.html'
+      - 'pages/**'
+      - 'blog/**'
+      - 'scripts/quality-gates.py'
+      - '.github/workflows/quality-gates.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  quality-gates:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out proposed changes
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Check quality-gate script syntax
+        run: python -m py_compile scripts/quality-gates.py
+
+      - name: Run gates on changed HTML files
+        run: |
+          git diff --name-only --diff-filter=ACMRT \
+            "origin/${{ github.base_ref }}...HEAD" -- '*.html' > /tmp/changed-html.txt
+          echo "Changed HTML files:"
+          cat /tmp/changed-html.txt
+          xargs -r python scripts/quality-gates.py < /tmp/changed-html.txt
