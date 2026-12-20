@@ -77,7 +77,61 @@ def existing_card_colours(text: str) -> dict[str, str]:
     return colours
 
 
-def card(p: Path, level: str, i: int, colours: dict[str, str] | None = None) -> str:
+def repo_relative(p: Path) -> str:
+    return p.relative_to(ROOT).as_posix() if p.is_absolute() else p.as_posix()
+
+
+def group_pdf_paths(paths: list[Path], level: str) -> list[list[Path]]:
+    """Group colour/standard PDF variants into one worksheet card."""
+    groups: dict[tuple[str, str], list[Path]] = {}
+    for path in paths:
+        subject = subject_for(path)
+        key = (subject, title_for(path, level, subject))
+        groups.setdefault(key, []).append(path)
+    return list(groups.values())
+
+
+def pdf_download_link(p: Path, multiple: bool = False) -> str:
+    rel = repo_relative(p)
+    stem = p.stem.lower()
+    if multiple:
+        label = "Colour PDF" if ("colour" in stem or "color" in stem) else "Standard PDF"
+    else:
+        label = "Download PDF"
+    return (
+        f'<a class="btn btn-primary btn-sm" href="{escape(rel,quote=True)}" download>'
+        f'⬇ Download {label}</a>'
+    )
+
+
+def attach_downloads_to_manual_card(text: str, title: str, pdfs: list[Path]) -> tuple[str, bool]:
+    """Keep a curated card and add any missing PDF variants to its download row."""
+    cards = re.compile(r'<li\b(?=[^>]*class="[^"]*\bwcard\b)[^>]*>[\s\S]*?</li>')
+    for match in cards.finditer(text):
+        card_html = match.group(0)
+        if f"<h3>{escape(title)}</h3>" not in card_html:
+            continue
+        actions = re.search(r'(<p class="card-actions">)([\s\S]*?)(</p>)', card_html)
+        if not actions:
+            return text, False
+        additions = []
+        for pdf in pdfs:
+            rel = repo_relative(pdf)
+            if f'href="{escape(rel,quote=True)}"' in card_html:
+                continue
+            additions.append(pdf_download_link(pdf, multiple=True))
+        if not additions:
+            return text, True
+        updated_card = (
+            card_html[:actions.end(2)] + " " + " ".join(additions)
+            + card_html[actions.end(2):]
+        )
+        return text[:match.start()] + updated_card + text[match.end():], True
+    return text, False
+
+
+def card(p: Path, level: str, i: int, colours: dict[str, str] | None = None,
+         pdfs: list[Path] | None = None) -> str:
     rel=p.relative_to(ROOT).as_posix()
     subject=subject_for(p)
     title=title_for(p,level,subject)
@@ -97,18 +151,19 @@ def card(p: Path, level: str, i: int, colours: dict[str, str] | None = None) -> 
         badge="AC9M6M02 · Australian Curriculum v9.0 · Answers included"
         description="Compare rectangles with equal areas but different perimeters, then solve practical fencing and edging problems."
     colour=(colours or {}).get(rel, f"c{i%4+1}")
-    page_path = page_for_pdf(p, level)
+    variants = pdfs or [p]
+    page_path = next((page_for_pdf(item, level) for item in variants if page_for_pdf(item, level)), None)
     view_link = (
         f'<a class="btn btn-secondary btn-sm" href="{escape(page_path,quote=True)}">View Worksheet</a> '
         if page_path else ""
     )
+    downloads = " ".join(pdf_download_link(item, multiple=len(variants) > 1) for item in variants)
     return (
       f'        <li class="wcard auto-year-card"><div class="thumb {colour}">{escape(level)} · {escape(subject)}</div>'
       f'<div class="body"><p class="tag">{escape(tag)}</p><h3>{escape(title)}</h3>'
       f'<span class="curriculum-badge">{escape(badge)}</span>'
       f'<p class="card-desc">{escape(description)}</p>'
-      f'<p class="card-actions">{view_link}'
-      f'<a class="btn btn-primary btn-sm" href="{escape(rel,quote=True)}" download>⬇ Download PDF</a></p></div></li>'
+      f'<p class="card-actions">{view_link}{downloads}</p></div></li>'
     )
 
 def block(paths, level, colours=None):
@@ -285,10 +340,24 @@ def update(page: Path, folder: Path, level: str):
             fallback.extend(items)
             continue
 
-        cards = "\n".join(card(p, level, i, colours) for i, p in enumerate(items))
-        # Insert at the start of the closing </ul> line. Inserting immediately
-        # before the tag itself leaves its indentation as a whitespace-only line,
-        # which the next run then removes and makes the output non-idempotent.
+        cards_to_add = []
+        for variants in group_pdf_paths(items, level):
+            subject_name = subject_for(variants[0])
+            worksheet_title = title_for(variants[0], level, subject_name)
+            text, matched_manual_card = attach_downloads_to_manual_card(text, worksheet_title, variants)
+            if matched_manual_card:
+                # Keep the curated card and expose all PDF versions there.
+                continue
+            cards_to_add.append(card(variants[0], level, len(cards_to_add), colours, variants))
+
+        if not cards_to_add:
+            continue
+        section_match = re.search(
+            rf'<section\b(?=[^>]*\bid="{re.escape(target)}")[^>]*>[\s\S]*?</section>',
+            text,
+        )
+        section = section_match.group(0)
+        cards = "\n".join(cards_to_add)
         closing_list = re.search(r"(?m)^[ \t]*</ul>", section)
         if not closing_list:
             fallback.extend(items)
@@ -297,7 +366,18 @@ def update(page: Path, folder: Path, level: str):
         text = text[:insert_at] + cards + "\n" + text[insert_at:]
 
     if fallback:
-        section = block(fallback, level, colours)
+        grouped_fallback = []
+        for variants in group_pdf_paths(fallback, level):
+            grouped_fallback.append(card(variants[0], level, len(grouped_fallback), colours, variants))
+        section = (
+            f'{START}\n<section class="section auto-year-worksheets" aria-label="New {escape(level)} worksheet downloads">'
+            '<div class="wrap"><div class="section-head"><div>'
+            f'<h2>More {escape(level)} Worksheets</h2>'
+            '<p>New printable worksheets added automatically from the worksheet library.</p>'
+            '</div></div><ul class="grid-cards browse-grid">\n'
+            + "\n".join(grouped_fallback)
+            + f'\n</ul></div></section>\n{END}'
+        )
         text = text.replace("</main>", section + "\n</main>", 1)
 
     text = re.sub(
