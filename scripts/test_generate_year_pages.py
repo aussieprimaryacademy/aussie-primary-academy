@@ -1,7 +1,17 @@
+import importlib.util
+import sys
 import unittest
 from pathlib import Path
 
-from generate_year_pages import attach_downloads_to_manual_card, group_pdf_paths
+SCRIPT_DIR = Path(__file__).resolve().parent
+SPEC = importlib.util.spec_from_file_location(
+    "generate_year_pages", SCRIPT_DIR / "generate-year-pages.py"
+)
+GENERATOR = importlib.util.module_from_spec(SPEC)
+sys.modules[SPEC.name] = GENERATOR
+SPEC.loader.exec_module(GENERATOR)
+attach_downloads_to_manual_card = GENERATOR.attach_downloads_to_manual_card
+group_pdf_paths = GENERATOR.group_pdf_paths
 
 
 class YearPageWorksheetCardTests(unittest.TestCase):
