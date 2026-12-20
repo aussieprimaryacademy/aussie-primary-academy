@@ -369,9 +369,15 @@ def update(page: Path, folder: Path, level: str):
         grouped_fallback = []
         for variants in group_pdf_paths(fallback, level):
             grouped_fallback.append(card(variants[0], level, len(grouped_fallback), colours, variants))
-        section = block([], level, colours)
-        if grouped_fallback:
-            section = section.replace("</ul>", "\n" + "\n".join(grouped_fallback) + "\n    </ul>", 1)
+        section = (
+            f'{START}\n<section class="section auto-year-worksheets" aria-label="New {escape(level)} worksheet downloads">'
+            '<div class="wrap"><div class="section-head"><div>'
+            f'<h2>More {escape(level)} Worksheets</h2>'
+            '<p>New printable worksheets added automatically from the worksheet library.</p>'
+            '</div></div><ul class="grid-cards browse-grid">\n'
+            + "\n".join(grouped_fallback)
+            + f'\n</ul></div></section>\n{END}'
+        )
         text = text.replace("</main>", section + "\n</main>", 1)
 
     text = re.sub(
