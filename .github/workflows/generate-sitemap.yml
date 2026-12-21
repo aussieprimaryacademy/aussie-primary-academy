@@ -1,6 +1,11 @@
 name: Generate Sitemap
 
-# Regenerate only the generated catalogue, year-level cards and sitemap after relevant content changes.
+# Regenerate the generated catalogue, year-level cards and sitemap after
+# relevant content changes, and commit the result straight to main so a new
+# worksheet/page upload updates the sitemap automatically with no manual PR.
+# Loop safety: generated outputs (sitemap.xml, catalogue-data.json) are not
+# trigger paths, and runs started by github-actions[bot] are skipped, so the
+# automation's own commit cannot retrigger this workflow.
 on:
   push:
     branches:
@@ -15,14 +20,11 @@ on:
       - 'scripts/generate-year-pages.py'
       - 'scripts/worksheet_page_paths.py'
       - 'scripts/expected-sitemap-removals.txt'
-      - 'sitemap.xml'
-      - 'catalogue-data.json'
       - '.github/workflows/generate-sitemap.yml'
   workflow_dispatch:
 
 permissions:
   contents: write
-  pull-requests: write
 
 concurrency:
   # Share the queue with worksheet preview generation so two
@@ -32,6 +34,7 @@ concurrency:
 
 jobs:
   generate:
+    if: ${{ github.actor != 'github-actions[bot]' }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -96,11 +99,15 @@ jobs:
       - name: Remove Python cache files before staging generated changes
         run: rm -rf scripts/__pycache__
 
-      - name: Open a pull request with generated files (never pushes to main)
-        uses: peter-evans/create-pull-request@v8
-        with:
-          branch: auto/sitemap-update
-          commit-message: 'chore: auto-update sitemap and worksheet index'
-          title: 'chore: auto-update sitemap and worksheet index'
-          body: 'Generated manually. Review sitemap URL additions/removals and lastmod dates before merging.'
-          delete-branch: true
+      - name: Commit generated files to main (automatic, no manual PR)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Sitemap and generated files already up to date; nothing to commit."
+            exit 0
+          fi
+          git commit -m "chore: auto-update sitemap and worksheet index"
+          git pull --rebase origin main
+          git push origin HEAD:main
