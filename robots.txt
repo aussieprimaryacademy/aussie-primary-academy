@@ -1,12 +1,13 @@
 User-agent: *
 Allow: /
 
-# Block major AI training / scraping bots
+# Block AI training / scraping bots; allow AI search bots (PDFs protected)
 User-agent: GPTBot
 Disallow: /
 
 User-agent: ChatGPT-User
-Disallow: /
+Allow: /
+Disallow: /*.pdf$
 
 User-agent: OAI-SearchBot
 Allow: /
@@ -19,7 +20,12 @@ User-agent: Claude-Web
 Disallow: /
 
 User-agent: Claude-SearchBot
-Disallow: /
+Allow: /
+Disallow: /*.pdf$
+
+User-agent: Claude-User
+Allow: /
+Disallow: /*.pdf$
 
 User-agent: anthropic-ai
 Disallow: /
@@ -46,7 +52,12 @@ User-agent: Applebot-Extended
 Disallow: /
 
 User-agent: PerplexityBot
-Disallow: /
+Allow: /
+Disallow: /*.pdf$
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /*.pdf$
 
 User-agent: YouBot
 Disallow: /
