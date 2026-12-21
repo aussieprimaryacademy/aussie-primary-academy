@@ -1,112 +1,1197 @@
-%PDF-1.4
-%“Œ‹ž ReportLab Generated PDF document (opensource)
+%PDF-1.3
+%âãÏÓ
 1 0 obj
 <<
-/F1 2 0 R /F2 3 0 R
+/PageMode /UseNone
+/Pages 2 0 R
+/Type /Catalog
 >>
 endobj
 2 0 obj
 <<
-/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
+/Count 3
+/Kids [ 3 0 R 8 0 R 10 0 R ]
+/Type /Pages
 >>
 endobj
 3 0 obj
 <<
-/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
+/Contents 4 0 R
+/MediaBox [ 0 0 595.2756 841.8898 ]
+/Parent 2 0 R
+/Resources <<
+/Font 5 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
 >>
 endobj
 4 0 obj
 <<
-/Contents 10 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 9 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 /Trans <<
-
->> 
-  /Type /Page
+/Length 5868
 >>
+stream
+1 0 0 1 0 0 cm
+BT
+/F1 12 Tf
+14.4 TL
+ET
+0.803922 0.705882 0.858824 rg
+n
+46 765.8898 m
+549.2756 765.8898 l
+555.9092 765.8898 561.2756 771.2562 561.2756 777.8898 c
+561.2756 795.8898 l
+561.2756 802.5234 555.9092 807.8898 549.2756 807.8898 c
+46 807.8898 l
+39.3664 807.8898 34 802.5234 34 795.8898 c
+34 777.8898 l
+34 771.2562 39.3664 765.8898 46 765.8898 c
+h
+f*
+0.2 0.2 0.2 rg
+BT
+/F2 15 Tf
+18 TL
+ET
+BT
+1 0 0 1 47 788.8898 Tm
+(Year 1 Maths \055 Equal Groups and Skip Counting) Tj
+T*
+ET
+BT
+/F1 8.2 Tf
+9.84 TL
+ET
+BT
+1 0 0 1 412.9006 773.8898 Tm
+(Australian Curriculum v9 \174 AC9M1N04) Tj
+T*
+ET
+BT
+/F1 7.8 Tf
+9.36 TL
+ET
+BT
+1 0 0 1 34 21 Tm
+(Aussie Primary Academy \174 Personal\057classroom use only \174 \251 2026) Tj
+T*
+ET
+BT
+1 0 0 1 521.3786 21 Tm
+(Page 1 of 3) Tj
+T*
+ET
+0.635294 0.823529 1 rg
+n
+42 727.8898 m
+553.2756 727.8898 l
+557.698 727.8898 561.2756 731.4674 561.2756 735.8898 c
+561.2756 742.8898 l
+561.2756 747.3122 557.698 750.8898 553.2756 750.8898 c
+42 750.8898 l
+37.5776 750.8898 34 747.3122 34 742.8898 c
+34 735.8898 l
+34 731.4674 37.5776 727.8898 42 727.8898 c
+h
+f*
+0.2 0.2 0.2 rg
+BT
+/F2 10.3 Tf
+12.36 TL
+ET
+BT
+1 0 0 1 45 734.8898 Tm
+(LEARN IT \055 look\054 say and notice) Tj
+T*
+ET
+1 0.992157 0.972549 rg
+0.2 0.2 0.2 RG
+0.65 w
+n
+43 627.8898 m
+552.2756 627.8898 l
+557.2508 627.8898 561.2756 631.9146 561.2756 636.8898 c
+561.2756 706.8898 l
+561.2756 711.865 557.2508 715.8898 552.2756 715.8898 c
+43 715.8898 l
+38.0248 715.8898 34 711.865 34 706.8898 c
+34 636.8898 l
+34 631.9146 38.0248 627.8898 43 627.8898 c
+h
+B*
+0.2 0.2 0.2 rg
+BT
+/F1 10.2 Tf
+12.24 TL
+ET
+BT
+1 0 0 1 46 701.8898 Tm
+(Model\072 4 groups of 2 make 8\056 Count 2\054 4\054 6\054 8\056 Equal groups have the same number in every group\056) Tj
+T*
+ET
+0.2 0.2 0.2 rg
+BT
+/F2 9.6 Tf
+11.52 TL
+ET
+BT
+1 0 0 1 46 684.8898 Tm
+(Remember\072 Check that each group is equal before skip counting\056) Tj
+T*
+ET
+1 0.839216 0.647059 rg
+n
+42 591.8898 m
+553.2756 591.8898 l
+557.698 591.8898 561.2756 595.4674 561.2756 599.8898 c
+561.2756 606.8898 l
+561.2756 611.3122 557.698 614.8898 553.2756 614.8898 c
+42 614.8898 l
+37.5776 614.8898 34 611.3122 34 606.8898 c
+34 599.8898 l
+34 595.4674 37.5776 591.8898 42 591.8898 c
+h
+f*
+0.2 0.2 0.2 rg
+BT
+/F2 10.3 Tf
+12.36 TL
+ET
+BT
+1 0 0 1 45 598.8898 Tm
+(A\056 TRY IT TOGETHER) Tj
+T*
+ET
+1 1 1 rg
+0.2 0.2 0.2 RG
+0.65 w
+n
+43 418.8898 m
+552.2756 418.8898 l
+557.2508 418.8898 561.2756 422.9146 561.2756 427.8898 c
+561.2756 570.8898 l
+561.2756 575.865 557.2508 579.8898 552.2756 579.8898 c
+43 579.8898 l
+38.0248 579.8898 34 575.865 34 570.8898 c
+34 427.8898 l
+34 422.9146 38.0248 418.8898 43 418.8898 c
+h
+B*
+0.2 0.2 0.2 rg
+BT
+/F1 10 Tf
+12 TL
+ET
+BT
+1 0 0 1 46 564.8898 Tm
+(1\056 Three groups have 2 dots each\056 How many dots\077) Tj
+T*
+ET
+0.647059 0.647059 0.647059 RG
+0.45 w
+n
+54 550.8898 m
+541.2756 550.8898 l
+S
+0.2 0.2 0.2 rg
+BT
+/F1 10 Tf
+12 TL
+ET
+BT
+1 0 0 1 46 527.8898 Tm
+(2\056 Continue by 5s\072 5\054 10\054 \137\137\054 \137\137\056) Tj
+T*
+ET
+0.647059 0.647059 0.647059 RG
+0.45 w
+n
+54 513.8898 m
+541.2756 513.8898 l
+S
+0.2 0.2 0.2 rg
+BT
+/F1 10 Tf
+12 TL
+ET
+BT
+1 0 0 1 46 490.8898 Tm
+(3\056 Circle the equal grouping\072 3\0543\0543 or 3\0542\0543\056) Tj
+T*
+ET
+0.647059 0.647059 0.647059 RG
+0.45 w
+n
+54 476.8898 m
+541.2756 476.8898 l
+S
+0.635294 0.823529 1 rg
+n
+42 382.8898 m
+553.2756 382.8898 l
+557.698 382.8898 561.2756 386.4674 561.2756 390.8898 c
+561.2756 397.8898 l
+561.2756 402.3122 557.698 405.8898 553.2756 405.8898 c
+42 405.8898 l
+37.5776 405.8898 34 402.3122 34 397.8898 c
+34 390.8898 l
+34 386.4674 37.5776 382.8898 42 382.8898 c
+h
+f*
+0.2 0.2 0.2 rg
+BT
+/F2 10.3 Tf
+12.36 TL
+ET
+BT
+1 0 0 1 45 389.8898 Tm
+(B\056 MY PRACTICE) Tj
+T*
+ET
+1 1 1 rg
+0.2 0.2 0.2 RG
+0.65 w
+n
+43 154.8898 m
+552.2756 154.8898 l
+557.2508 154.8898 561.2756 158.9146 561.2756 163.8898 c
+561.2756 361.8898 l
+561.2756 366.865 557.2508 370.8898 552.2756 370.8898 c
+43 370.8898 l
+38.0248 370.8898 34 366.865 34 361.8898 c
+34 163.8898 l
+34 158.9146 38.0248 154.8898 43 154.8898 c
+h
+B*
+0.2 0.2 0.2 rg
+BT
+/F1 9.7 Tf
+11.64 TL
+ET
+BT
+1 0 0 1 46 356.8898 Tm
+(1\056 Count by 2s to 20\056) Tj
+T*
+ET
+0.647059 0.647059 0.647059 RG
+0.45 w
+n
+54 343.8898 m
+541.2756 343.8898 l
+S
+0.2 0.2 0.2 rg
+BT
+/F1 9.7 Tf
+11.64 TL
+ET
+BT
+1 0 0 1 46 322.8898 Tm
+(2\056 Count by 10s to 100\056) Tj
+T*
+ET
+0.647059 0.647059 0.647059 RG
+0.45 w
+n
+54 309.8898 m
+541.2756 309.8898 l
+S
+0.2 0.2 0.2 rg
+BT
+/F1 9.7 Tf
+11.64 TL
+ET
+BT
+1 0 0 1 46 288.8898 Tm
+(3\056 5 groups of 2 \075 \137\137\056) Tj
+T*
+ET
+0.647059 0.647059 0.647059 RG
+0.45 w
+n
+54 275.8898 m
+541.2756 275.8898 l
+S
+0.2 0.2 0.2 rg
+BT
+/F1 9.7 Tf
+11.64 TL
+ET
+BT
+1 0 0 1 46 254.8898 Tm
+(4\056 2 groups of 5 \075 \137\137\056) Tj
+T*
+ET
+0.647059 0.647059 0.647059 RG
+0.45 w
+n
+54 241.8898 m
+541.2756 241.8898 l
+S
+0.2 0.2 0.2 rg
+BT
+/F1 9.7 Tf
+11.64 TL
+ET
+BT
+1 0 0 1 46 220.8898 Tm
+(5\056 Draw 3 equal groups of 5\056) Tj
+T*
+ET
+0.647059 0.647059 0.647059 RG
+0.45 w
+n
+54 207.8898 m
+541.2756 207.8898 l
+S
+0.803922 0.705882 0.858824 rg
+n
+42 118.8898 m
+553.2756 118.8898 l
+557.698 118.8898 561.2756 122.4674 561.2756 126.8898 c
+561.2756 133.8898 l
+561.2756 138.3122 557.698 141.8898 553.2756 141.8898 c
+42 141.8898 l
+37.5776 141.8898 34 138.3122 34 133.8898 c
+34 126.8898 l
+34 122.4674 37.5776 118.8898 42 118.8898 c
+h
+f*
+0.2 0.2 0.2 rg
+BT
+/F2 10.3 Tf
+12.36 TL
+ET
+BT
+1 0 0 1 45 125.8898 Tm
+(C\056 I CAN DO IT) Tj
+T*
+ET
+1 1 1 rg
+0.2 0.2 0.2 RG
+0.65 w
+n
+43 22.88976 m
+552.2756 22.88976 l
+557.2508 22.88976 561.2756 26.91456 561.2756 31.88976 c
+561.2756 97.88976 l
+561.2756 102.865 557.2508 106.8898 552.2756 106.8898 c
+43 106.8898 l
+38.0248 106.8898 34 102.865 34 97.88976 c
+34 31.88976 l
+34 26.91456 38.0248 22.88976 43 22.88976 c
+h
+B*
+0.2 0.2 0.2 rg
+BT
+/F1 9.8 Tf
+11.76 TL
+ET
+BT
+1 0 0 1 46 91.88976 Tm
+(Draw and label two ways to make a total of 10 using equal groups\056) Tj
+T*
+ET
+0.647059 0.647059 0.647059 RG
+0.45 w
+n
+54 60.88976 m
+541.2756 60.88976 l
+S
+n
+54 44.88976 m
+541.2756 44.88976 l
+S
+
+endstream
 endobj
 5 0 obj
 <<
-/Contents 11 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 9 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 /Trans <<
-
->> 
-  /Type /Page
+/F1 6 0 R
+/F2 7 0 R
 >>
 endobj
 6 0 obj
 <<
-/Contents 12 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 9 0 R /Resources <<
-/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->> /Rotate 0 /Trans <<
-
->> 
-  /Type /Page
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
 >>
 endobj
 7 0 obj
 <<
-/PageMode /UseNone /Pages 9 0 R /Type /Catalog
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
 >>
 endobj
 8 0 obj
 <<
-/Author (Aussie Primary Academy) /CreationDate (D:20260914160528+08'00') /Creator (anonymous) /Keywords () /ModDate (D:20260914160528+08'00') /Producer (ReportLab PDF Library - \(opensource\)) 
-  /Subject (unspecified) /Title (Year 1 Maths - Equal Groups and Skip Counting) /Trapped /False
+/Contents 9 0 R
+/MediaBox [ 0 0 595.2756 841.8898 ]
+/Parent 2 0 R
+/Resources <<
+/Font 5 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
 >>
 endobj
 9 0 obj
 <<
-/Count 3 /Kids [ 4 0 R 5 0 R 6 0 R ] /Type /Pages
+/Length 5491
 >>
+stream
+1 0 0 1 0 0 cm
+BT
+/F1 12 Tf
+14.4 TL
+ET
+1 0.839216 0.647059 rg
+n
+46 765.8898 m
+549.2756 765.8898 l
+555.9092 765.8898 561.2756 771.2562 561.2756 777.8898 c
+561.2756 795.8898 l
+561.2756 802.5234 555.9092 807.8898 549.2756 807.8898 c
+46 807.8898 l
+39.3664 807.8898 34 802.5234 34 795.8898 c
+34 777.8898 l
+34 771.2562 39.3664 765.8898 46 765.8898 c
+h
+f*
+0.2 0.2 0.2 rg
+BT
+/F2 15 Tf
+18 TL
+ET
+BT
+1 0 0 1 47 788.8898 Tm
+(Year 1 Maths \055 Equal Groups and Skip Counting) Tj
+T*
+ET
+BT
+/F1 8.2 Tf
+9.84 TL
+ET
+BT
+1 0 0 1 412.9006 773.8898 Tm
+(Australian Curriculum v9 \174 AC9M1N04) Tj
+T*
+ET
+BT
+/F1 7.8 Tf
+9.36 TL
+ET
+BT
+1 0 0 1 34 21 Tm
+(Aussie Primary Academy \174 Personal\057classroom use only \174 \251 2026) Tj
+T*
+ET
+BT
+1 0 0 1 521.3786 21 Tm
+(Page 2 of 3) Tj
+T*
+ET
+0.635294 0.823529 1 rg
+n
+42 727.8898 m
+553.2756 727.8898 l
+557.698 727.8898 561.2756 731.4674 561.2756 735.8898 c
+561.2756 742.8898 l
+561.2756 747.3122 557.698 750.8898 553.2756 750.8898 c
+42 750.8898 l
+37.5776 750.8898 34 747.3122 34 742.8898 c
+34 735.8898 l
+34 731.4674 37.5776 727.8898 42 727.8898 c
+h
+f*
+0.2 0.2 0.2 rg
+BT
+/F2 10.3 Tf
+12.36 TL
+ET
+BT
+1 0 0 1 45 734.8898 Tm
+(D\056 USE IT IN A REAL SITUATION) Tj
+T*
+ET
+1 1 1 rg
+0.2 0.2 0.2 RG
+0.65 w
+n
+43 529.8898 m
+552.2756 529.8898 l
+557.2508 529.8898 561.2756 533.9146 561.2756 538.8898 c
+561.2756 706.8898 l
+561.2756 711.865 557.2508 715.8898 552.2756 715.8898 c
+43 715.8898 l
+38.0248 715.8898 34 711.865 34 706.8898 c
+34 538.8898 l
+34 533.9146 38.0248 529.8898 43 529.8898 c
+h
+B*
+0.2 0.2 0.2 rg
+BT
+/F1 10 Tf
+12 TL
+ET
+BT
+1 0 0 1 46 700.8898 Tm
+(Ten socks are placed into equal pairs\056 Draw the groups\054 skip count and state how many pairs\056) Tj
+T*
+ET
+0.647059 0.647059 0.647059 RG
+0.45 w
+n
+54 682.8898 m
+541.2756 682.8898 l
+S
+n
+54 663.8898 m
+541.2756 663.8898 l
+S
+n
+54 644.8898 m
+541.2756 644.8898 l
+S
+n
+54 625.8898 m
+541.2756 625.8898 l
+S
+n
+54 606.8898 m
+541.2756 606.8898 l
+S
+n
+54 587.8898 m
+541.2756 587.8898 l
+S
+n
+54 568.8898 m
+541.2756 568.8898 l
+S
+0.803922 0.705882 0.858824 rg
+n
+42 493.8898 m
+553.2756 493.8898 l
+557.698 493.8898 561.2756 497.4674 561.2756 501.8898 c
+561.2756 508.8898 l
+561.2756 513.3122 557.698 516.8898 553.2756 516.8898 c
+42 516.8898 l
+37.5776 516.8898 34 513.3122 34 508.8898 c
+34 501.8898 l
+34 497.4674 37.5776 493.8898 42 493.8898 c
+h
+f*
+0.2 0.2 0.2 rg
+BT
+/F2 10.3 Tf
+12.36 TL
+ET
+BT
+1 0 0 1 45 500.8898 Tm
+(E\056 CHECK AND EXPLAIN) Tj
+T*
+ET
+1 1 1 rg
+0.2 0.2 0.2 RG
+0.65 w
+n
+43 319.8898 m
+552.2756 319.8898 l
+557.2508 319.8898 561.2756 323.9146 561.2756 328.8898 c
+561.2756 472.8898 l
+561.2756 477.865 557.2508 481.8898 552.2756 481.8898 c
+43 481.8898 l
+38.0248 481.8898 34 477.865 34 472.8898 c
+34 328.8898 l
+34 323.9146 38.0248 319.8898 43 319.8898 c
+h
+B*
+0.2 0.2 0.2 rg
+BT
+/F1 9.8 Tf
+11.76 TL
+ET
+BT
+1 0 0 1 46 465.8898 Tm
+(1\056 Why is 4\0544\0543 not an equal grouping\077) Tj
+T*
+ET
+0.647059 0.647059 0.647059 RG
+0.45 w
+n
+54 451.8898 m
+541.2756 451.8898 l
+S
+n
+54 434.8898 m
+541.2756 434.8898 l
+S
+0.2 0.2 0.2 rg
+BT
+/F1 9.8 Tf
+11.76 TL
+ET
+BT
+1 0 0 1 46 412.8898 Tm
+(2\056 Which is faster for 6 pairs\072 counting by ones or twos\077 Why\077) Tj
+T*
+ET
+0.647059 0.647059 0.647059 RG
+0.45 w
+n
+54 398.8898 m
+541.2756 398.8898 l
+S
+n
+54 381.8898 m
+541.2756 381.8898 l
+S
+1 0.839216 0.647059 rg
+n
+42 283.8898 m
+553.2756 283.8898 l
+557.698 283.8898 561.2756 287.4674 561.2756 291.8898 c
+561.2756 298.8898 l
+561.2756 303.3122 557.698 306.8898 553.2756 306.8898 c
+42 306.8898 l
+37.5776 306.8898 34 303.3122 34 298.8898 c
+34 291.8898 l
+34 287.4674 37.5776 283.8898 42 283.8898 c
+h
+f*
+0.2 0.2 0.2 rg
+BT
+/F2 10.3 Tf
+12.36 TL
+ET
+BT
+1 0 0 1 45 290.8898 Tm
+(MY LEARNING REVIEW) Tj
+T*
+ET
+1 1 1 rg
+0.2 0.2 0.2 RG
+0.65 w
+n
+43 130.8898 m
+552.2756 130.8898 l
+557.2508 130.8898 561.2756 134.9146 561.2756 139.8898 c
+561.2756 262.8898 l
+561.2756 267.865 557.2508 271.8898 552.2756 271.8898 c
+43 271.8898 l
+38.0248 271.8898 34 267.865 34 262.8898 c
+34 139.8898 l
+34 134.9146 38.0248 130.8898 43 130.8898 c
+h
+B*
+0.2 0.2 0.2 rg
+BT
+/F1 9.4 Tf
+11.28 TL
+ET
+n
+47 251.8898 9 9 re
+S
+BT
+1 0 0 1 61 253.8898 Tm
+(I can do it\056) Tj
+T*
+ET
+n
+216 251.8898 9 9 re
+S
+BT
+1 0 0 1 230 253.8898 Tm
+(I need a little help\056) Tj
+T*
+ET
+n
+420 251.8898 9 9 re
+S
+BT
+1 0 0 1 434 253.8898 Tm
+(I need more practice\056) Tj
+T*
+ET
+BT
+/F2 9.4 Tf
+11.28 TL
+ET
+BT
+1 0 0 1 47 223.8898 Tm
+(I understood\072) Tj
+T*
+ET
+0.647059 0.647059 0.647059 RG
+0.45 w
+n
+52 207.8898 m
+543.2756 207.8898 l
+S
+n
+52 190.8898 m
+543.2756 190.8898 l
+S
+BT
+1 0 0 1 47 170.8898 Tm
+(I found this difficult\072) Tj
+T*
+ET
+0.647059 0.647059 0.647059 RG
+0.45 w
+n
+52 154.8898 m
+543.2756 154.8898 l
+S
+0.635294 0.823529 1 rg
+n
+42 94.88976 m
+553.2756 94.88976 l
+557.698 94.88976 561.2756 98.46736 561.2756 102.8898 c
+561.2756 109.8898 l
+561.2756 114.3122 557.698 117.8898 553.2756 117.8898 c
+42 117.8898 l
+37.5776 117.8898 34 114.3122 34 109.8898 c
+34 102.8898 l
+34 98.46736 37.5776 94.88976 42 94.88976 c
+h
+f*
+0.2 0.2 0.2 rg
+BT
+/F2 10.3 Tf
+12.36 TL
+ET
+BT
+1 0 0 1 45 101.8898 Tm
+(PARENT \057 CARER TIP) Tj
+T*
+ET
+1 0.992157 0.972549 rg
+0.2 0.2 0.2 RG
+0.65 w
+n
+43 14.88976 m
+552.2756 14.88976 l
+557.2508 14.88976 561.2756 18.91456 561.2756 23.88976 c
+561.2756 73.88976 l
+561.2756 78.86496 557.2508 82.88976 552.2756 82.88976 c
+43 82.88976 l
+38.0248 82.88976 34 78.86496 34 73.88976 c
+34 23.88976 l
+34 18.91456 38.0248 14.88976 43 14.88976 c
+h
+B*
+0.2 0.2 0.2 rg
+BT
+/F1 9.3 Tf
+11.16 TL
+ET
+BT
+1 0 0 1 46 67.88976 Tm
+(Make equal groups with buttons\056 Ask \223How many groups\077 How many in each\077 How many altogether\077\224) Tj
+T*
+ET
+
+endstream
 endobj
 10 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 1980
+/Contents 11 0 R
+/MediaBox [ 0 0 595.2756 841.8898 ]
+/Parent 2 0 R
+/Resources <<
+/Font 5 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >>
-stream
-GatU4?#SIU'Rf_Z\;skQZ/W5,?l3--CC;t9OSYfhJ3m+t`/AGSZJ?Y=If(fEnWL2J%!Ic?-;US`_u"F+AI]%GnFllk"n6+)YQ*\!"Y=PB/#H_E&^D1+Q6n@#!gl](Rc7uF4qohtPP%<]YXYrUbu.Y<[*"c?3l7nRes^/A-3C%RmoNX3BHq!)G&)t,^p7@k@qd-S(/b09:QtcLi]p&n=OO:>aG`]#<.LbO#4\$</1,7H_h0F8p."7FYpYFNrT*\&KV>a+?Z]<6>le3>hG&@S,0Kd:-jqq-]B9t\puQ:Z2[EdOg\VHX#3Z$Qnd=52p$V\]o(<H>H!#NNH+dF#Qg;7j@IZ9-?M,XN(fT#*0k71DYSS,>[D_lFL)jp=c*k`pA\NopY%a3@Y1g#97gB"1Cn=r%:Pg([K?i`TO_26:3_XL2Ha>9^Z<=@$jp>WgIT*D@d.1c$D!H.L]e6=4ZYA]N"hRJ8ot#0nrC^f6+q\FsZ+$n?B@<ZsmrFiRPmH!N&2RleC69r=>i>msTM&Qa8RX&j[Hu@:fT<\1)&s5&E`-qTN)_U,a-j!H.!)Mr9QD[319Qht3&0nnd;nk8bWj:X[F#&BOPX;*(3/>+*@J"&9LerR@R%Me\-\@9lAC4V<Z60Y+dYBac`TIJLBV:-<S%a[f]5hFg90c/Z7)L3E*ufq\@20H"]hh]PR(O-_shAbFRbN%icp=*>@n^*Tp%<@jE?0rcT'KhKU?bp&i1"7k:B%/ADD4/A"E`FKd0/FoR"^nTqY%^+F8BPR$]:.7&]B_4^i8]c4p/l`Ttd"G]=NQdDnm";?1oC*o_<>hiuY/.(JRW#"qM&.XrjD833":0a0E<1Nc6d7fD'<r'q(Jq\!DO.Ug"p?'c!Of22GpZ..Ms/2"t_Eb3J%>WHQg6*;PoEpK`1Q#;X=R,=7L")aZJU!/GlDD,+0TPXF0Qa_*i[%(#0]i).ElD<.e\,g1UG.3E`6"bQj%"ndm+Gd<lA+(6AK?gc"Ss]\+B(5Ep@5(sR#m2?Q0[M?V"$nPj]KJ1p,T8D;\sXTH"!&lb_p8U@cD%a*A$EK>lBG`Iq;(l+rV=td+M:Y9BBijoFB&9n7J0FnGuk<W=8tmOY8Z+AUUY!<L\7if[TEK^[.R5$;#^YYJ+rZj@1n8_M>3f2KY7gU;s]:+lG!_L_/dsN.OU5g\SoW2:sK,[lKtIN.L,A-8(<.`;iCT/kcA(Cm!lUFWA\L9*CE'aa'@TIH^2/\Ho[e4pQVF+S3FL3hN`'Y"F>+nHA^$EiS-<cNucQ5b;!@bS\eH>8`2+]n$4CB:,:!8UaSuN+K+u:Fb9cNQ,drIer7*PeoH961*fdQdQGBujq0ur,#bhGGqr#^[3[UjW\&q6mXaN"KR0]k91!P3@2:\\+BLDVT"E'V2C^=ge.riTp."7BYoeEao44;DOM>4CnJ*[[B(Nusq=tVKa0ciM*FY)e&OrAR3o/7HDWEc(L6#eqD`'nqPEmi"4Tu^F$VAJ`RU3$#Ek^u/[6l!hKF"t/+i<(?SLO9Mo6Q`XgKu,JiTlNRAtXG*V$7Z%Cg^K-9?-M@-Il3H#^]#hrh$)"HfEWJj@N"/-`8XmZ8#:=S]XpMYH''eH>n0-r?UbF<f`%LFtuo8[6)?h>Tg%B-*$a-W5hX[.\]D+)8'hW8!%_SkW#2"f72Bae"s69*8MFGj[%"HY?nn#oAS6C#rj$_]MOX_\cWc/2_QfF8;T;u_4Wl/n)(oGOeOgqjF?G)"?D>/p=cd1V+AP.?Gr4id+'Z;_p<E0/p)p@SA>GtcT]2"cZh$*U-!H`Jc)815ZlMV#U@[TED^LoKLjt'M.4mjd*<EG"?YtC4)k47&K4Vnfl5@[??Jfl4lh"HgVY1Of/7A>S%EU$4CN/\c4p07V='H=Q"LUr"OHABEtN-0c@&hmjk"&IgW(3Ro;>W;gK3AS7pE&c/4I5Gm5B31)q=*Aj_5>Lb#"[_\ao)>GA=dJ0XhB9rrImkZ`j~>endstream
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+>>
 endobj
 11 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 2014
+/Length 4812
 >>
 stream
-GatUt>Ar7S'Z],0.F-sSF=OK*oHeHTY;MVV6/o$tckf]J@kG!N8b.H5qsZ\3`'`7!"(XiP>5X.:4?St&a`:ea_u"qi*Pf9%]_Rfp(U2Tn=+PtR"Y<\1%RDWZ_*\Jp'eu7EF#U.3.YK5"5o_7,lt0EIJV^\2Pr#ObOK_,49o"+d(#acTKs*n^S8@>p`7_G"bXA+X<']#E2SMaHOHLJ7BiNAg'$)b+:6Na;`*Z\%S!d.7?<#3]CP6lm7j=F>B:Du/5eulIU$CYfJEoD%nJG8*q3V-s5nqAWql:b8oHd9PPV:L'gVPVJpj8X!n=ciU%kXU-)K,#%#<8p]<EE.D5Jub>=M5VIRKUVrT>;e/eVU]D^o/t$Ds:;mn(Y!:b9F(HI,?bL[P.A:pa:WB@=FeQngc&blX4[dF_!I;#6Q<_[G;TY>W9VSD4Y.,V<`O'KU/h5VQHo+I$9h0gGX2fK704V?'XQU?\RVbQj=3=[e@,eJW/U8Y&^)ijWL5QJF@1`8hC[0"Y@k"^,M9/QDB>8FL<+39gl.+UEIK&P$C^R*iLbj^7qNjX2LfS,8CBF$`nVh>dMg;H!lo=pX,#*rh;YJOZ1)jUp\f=$bpYWp']Ju9LeBGr&?f;\1E_il&([m<Z5%9Y*RoLnEG)sb7uS3?k,,Rq$#P+=.eWUjmQ8WDNH\B5%r'-&"#$[O![4,1Rtr`M'5'Y%2feI`D30nCFOmh@omtK4A?CqV^^UfLsZA]*cXh*lN/N'EKWd.kr<';H*<U^O7pem?*;Kb3E-K`d:$gCp>j91AE_j+$t1"+OIm3.1&GK63NKfE[a+:Q,Y\aZAX_^r.&sG)]Vit@=u:'rn!iq]\nqq$4`t'uCQO_tjR`Ri]<oai><ftWXe*PA%f1)<U,`-/)-20?&_7N5A's^`1hM9F&oP`mTq'E6R[^/'FI(J4/>8uJXQF-J<;El!>3md\8!@)O\QN?'SRjZ7.u5'l\RIl[5]MaTZ2%3!.[<QV"sYHcF.a_6C0;k1&Z@PHP:jWpT6,YHndnchLI\!]V$@`p*2lC`j_aCQB,:A]?p3f0J3:80BN'@"IKWX(mtF11k8tN'^VTj54Y6TF^6gQ\_C*I'Hm6hq'58.f.?=3L`KX.JRXTr=F!C/MUgeek-W57SdE(j7,ST^q?N95=K9/I^0KS2,mE(F,p\C$^-O#03F=Js-ZopU@]^PnbDkE\96+p=&,uh:'c3U?i89jJ]HSKB%k*&OcNVZYs.7Zqpqt9u*NsiE[@CB6J>I2.?g3.`DS%=/iT]k-]ZFE9sp4R(P]ES4CpK4n;-7U\+[S3Ou,)s#_j(WI'1UFf>#nS6=.A04QJ0Ki-=iA@2'$1ha,+/L)Z6MV+Fpoe@HpC7]!>J,&^6o';Xk3:JH.;QhH#/JeVYiFO#bXTF!UB4`>V,"r=3IWTG`;K/\bQ((4E8IiGTtDM'58.dNob_G-SCTs?G\._7!OA4&KTngPTEUWEd/eM`&f5,d;jY=aJ!VkWC&eqT):Q1LF4tQYHYLBb$<)BV*fi!G[.iQP83*E7!i"6-"I:\FU^e&T7e[J4nGa$+ka-".`Z%%$>%V--(_I6o&7rm''sn5b(T,7c!>1HI8-/Q7@"2!G<0^n'SdK)+V'J!X#8bn]"24_I3G#_@@27hZJ],G#:SpVgC`9nd`S=j8&-A3qmSkYY43cqXBcX3NOd\b0DC]H2>'94?OG](B.!R.7"n-$dMs9!U0^.p+_mh1KhP1OOL&KGKq,223c]*kZ.9"TH90Kqd?,^'?Ik]nAr5E"9R(DF*a9kr.6e;,6:YpSMuAWbI^?Q$2rP_uDIBlb5+lDIi4"u3n1t\\--q_%:QZsb@>Y7e:3+9__]A+n6[/1Wo_s?Ufcgm?A3uQ7%[FrFa&of7OOBne7Lk\/RHp\,fO+F<7=tWM]LeN6R93$PnfmTD/*.$BIep,Z7\btB)_A\KrI\;^O%$O3Du6]</%fN?gO&^Q8GQq;P/F@W+JHT'?^bgp,qZb*0#u.LF,$kJ0Bk1f%tMEG$N~>endstream
+1 0 0 1 0 0 cm
+BT
+/F1 12 Tf
+14.4 TL
+ET
+0.635294 0.823529 1 rg
+n
+46 765.8898 m
+549.2756 765.8898 l
+555.9092 765.8898 561.2756 771.2562 561.2756 777.8898 c
+561.2756 795.8898 l
+561.2756 802.5234 555.9092 807.8898 549.2756 807.8898 c
+46 807.8898 l
+39.3664 807.8898 34 802.5234 34 795.8898 c
+34 777.8898 l
+34 771.2562 39.3664 765.8898 46 765.8898 c
+h
+f*
+0.2 0.2 0.2 rg
+BT
+/F2 15 Tf
+18 TL
+ET
+BT
+1 0 0 1 47 788.8898 Tm
+(Year 1 Maths \055 Equal Groups and Skip Counting) Tj
+T*
+ET
+BT
+/F1 8.2 Tf
+9.84 TL
+ET
+BT
+1 0 0 1 412.9006 773.8898 Tm
+(Australian Curriculum v9 \174 AC9M1N04) Tj
+T*
+ET
+BT
+/F1 7.8 Tf
+9.36 TL
+ET
+BT
+1 0 0 1 34 21 Tm
+(Aussie Primary Academy \174 Personal\057classroom use only \174 \251 2026) Tj
+T*
+ET
+BT
+1 0 0 1 521.3786 21 Tm
+(Page 3 of 3) Tj
+T*
+ET
+0.803922 0.705882 0.858824 rg
+n
+42 727.8898 m
+553.2756 727.8898 l
+557.698 727.8898 561.2756 731.4674 561.2756 735.8898 c
+561.2756 742.8898 l
+561.2756 747.3122 557.698 750.8898 553.2756 750.8898 c
+42 750.8898 l
+37.5776 750.8898 34 747.3122 34 742.8898 c
+34 735.8898 l
+34 731.4674 37.5776 727.8898 42 727.8898 c
+h
+f*
+0.2 0.2 0.2 rg
+BT
+/F2 10.3 Tf
+12.36 TL
+ET
+BT
+1 0 0 1 45 734.8898 Tm
+(COMPLETE ANSWER KEY) Tj
+T*
+ET
+1 1 1 rg
+0.2 0.2 0.2 RG
+0.65 w
+n
+43 415.8898 m
+552.2756 415.8898 l
+557.2508 415.8898 561.2756 419.9146 561.2756 424.8898 c
+561.2756 706.8898 l
+561.2756 711.865 557.2508 715.8898 552.2756 715.8898 c
+43 715.8898 l
+38.0248 715.8898 34 711.865 34 706.8898 c
+34 424.8898 l
+34 419.9146 38.0248 415.8898 43 415.8898 c
+h
+B*
+BT
+/F2 9.2 Tf
+11.04 TL
+ET
+0.2 0.2 0.2 rg
+BT
+1 0 0 1 46 701.8898 Tm
+(Guided) Tj
+T*
+ET
+0.2 0.2 0.2 rg
+BT
+/F1 9.1 Tf
+10.92 TL
+ET
+BT
+1 0 0 1 124 701.8898 Tm
+(6\073 15\05420\073 3\0543\0543\056) Tj
+T*
+ET
+BT
+/F2 9.2 Tf
+11.04 TL
+ET
+0.2 0.2 0.2 rg
+BT
+1 0 0 1 46 683.3898 Tm
+(Practice) Tj
+T*
+ET
+0.2 0.2 0.2 rg
+BT
+/F1 9.1 Tf
+10.92 TL
+ET
+BT
+1 0 0 1 124 683.3898 Tm
+(2\05520\073 10\055100\073 10\073 10\073 15 objects in 3 groups\056) Tj
+T*
+ET
+BT
+/F2 9.2 Tf
+11.04 TL
+ET
+0.2 0.2 0.2 rg
+BT
+1 0 0 1 46 664.8898 Tm
+(Independent) Tj
+T*
+ET
+0.2 0.2 0.2 rg
+BT
+/F1 9.1 Tf
+10.92 TL
+ET
+BT
+1 0 0 1 124 664.8898 Tm
+(Examples\072 5 groups of 2 and 2 groups of 5\056) Tj
+T*
+ET
+BT
+/F2 9.2 Tf
+11.04 TL
+ET
+0.2 0.2 0.2 rg
+BT
+1 0 0 1 46 646.3898 Tm
+(Application) Tj
+T*
+ET
+0.2 0.2 0.2 rg
+BT
+/F1 9.1 Tf
+10.92 TL
+ET
+BT
+1 0 0 1 124 646.3898 Tm
+(5 equal pairs\073 2\0544\0546\0548\05410\056) Tj
+T*
+ET
+1 0.839216 0.647059 rg
+n
+42 379.8898 m
+553.2756 379.8898 l
+557.698 379.8898 561.2756 383.4674 561.2756 387.8898 c
+561.2756 394.8898 l
+561.2756 399.3122 557.698 402.8898 553.2756 402.8898 c
+42 402.8898 l
+37.5776 402.8898 34 399.3122 34 394.8898 c
+34 387.8898 l
+34 383.4674 37.5776 379.8898 42 379.8898 c
+h
+f*
+0.2 0.2 0.2 rg
+BT
+/F2 10.3 Tf
+12.36 TL
+ET
+BT
+1 0 0 1 45 386.8898 Tm
+(TEACHER NOTES \055 what to notice) Tj
+T*
+ET
+1 0.992157 0.972549 rg
+0.2 0.2 0.2 RG
+0.65 w
+n
+43 226.8898 m
+552.2756 226.8898 l
+557.2508 226.8898 561.2756 230.9146 561.2756 235.8898 c
+561.2756 358.8898 l
+561.2756 363.865 557.2508 367.8898 552.2756 367.8898 c
+43 367.8898 l
+38.0248 367.8898 34 363.865 34 358.8898 c
+34 235.8898 l
+34 230.9146 38.0248 226.8898 43 226.8898 c
+h
+B*
+0.2 0.2 0.2 rg
+BT
+/F1 9.1 Tf
+10.92 TL
+ET
+BT
+1 0 0 1 46 352.8898 Tm
+(Success evidence\072 Forms equal groups and skip counts by 2s\054 5s or 10s to quantify\056) Tj
+T*
+ET
+0.2 0.2 0.2 rg
+BT
+/F1 9.1 Tf
+10.92 TL
+ET
+BT
+1 0 0 1 46 336.3898 Tm
+(Common difficulty\072 Counting groups rather than the objects in the groups\056) Tj
+T*
+ET
+0.2 0.2 0.2 rg
+BT
+/F1 9.1 Tf
+10.92 TL
+ET
+BT
+1 0 0 1 46 319.8898 Tm
+(Next step\072 Connect skip\055count sequences to repeated addition\056) Tj
+T*
+ET
+0.635294 0.823529 1 rg
+n
+42 190.8898 m
+553.2756 190.8898 l
+557.698 190.8898 561.2756 194.4674 561.2756 198.8898 c
+561.2756 205.8898 l
+561.2756 210.3122 557.698 213.8898 553.2756 213.8898 c
+42 213.8898 l
+37.5776 213.8898 34 210.3122 34 205.8898 c
+34 198.8898 l
+34 194.4674 37.5776 190.8898 42 190.8898 c
+h
+f*
+0.2 0.2 0.2 rg
+BT
+/F2 10.3 Tf
+12.36 TL
+ET
+BT
+1 0 0 1 45 197.8898 Tm
+(QUICK CONFERENCE RECORD) Tj
+T*
+ET
+1 1 1 rg
+0.2 0.2 0.2 RG
+0.65 w
+n
+43 62.88976 m
+552.2756 62.88976 l
+557.2508 62.88976 561.2756 66.91456 561.2756 71.88976 c
+561.2756 169.8898 l
+561.2756 174.865 557.2508 178.8898 552.2756 178.8898 c
+43 178.8898 l
+38.0248 178.8898 34 174.865 34 169.8898 c
+34 71.88976 l
+34 66.91456 38.0248 62.88976 43 62.88976 c
+h
+B*
+0.2 0.2 0.2 rg
+BT
+/F1 9.2 Tf
+11.04 TL
+ET
+n
+48 159.8898 9 9 re
+S
+BT
+1 0 0 1 62 161.8898 Tm
+(Secure) Tj
+T*
+ET
+n
+169 159.8898 9 9 re
+S
+BT
+1 0 0 1 183 161.8898 Tm
+(Developing) Tj
+T*
+ET
+n
+324 159.8898 9 9 re
+S
+BT
+1 0 0 1 338 161.8898 Tm
+(Re\055teach) Tj
+T*
+ET
+BT
+/F2 9.2 Tf
+11.04 TL
+ET
+BT
+1 0 0 1 48 131.8898 Tm
+(Evidence \057 next lesson focus\072) Tj
+T*
+ET
+0.647059 0.647059 0.647059 RG
+0.45 w
+n
+52 114.8898 m
+543.2756 114.8898 l
+S
+n
+52 97.88976 m
+543.2756 97.88976 l
+S
+n
+52 80.88976 m
+543.2756 80.88976 l
+S
+
+endstream
 endobj
 12 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 1796
+/Author (Aussie Primary Academy)
+/CreationDate (D\07220260914160528\05308\04700\047)
+/Creator (anonymous)
+/Keywords ()
+/ModDate (D\07220260914160528\05308\04700\047)
+/Producer (ReportLab PDF Library \055 \050opensource\051)
+/Subject (unspecified)
+/Title (Year 1 Maths \055 Equal Groups and Skip Counting)
+/Trapped (\057False)
 >>
-stream
-GatU39lo&I&A@C2m'4gf%.Qp93B7G1As1fLX\L6"]eC.3/!WYjUlou"5J@M]>_$;KBr[:H!mffZ`U;`*aWSS6F2,[0i8k$3^Lk8@/69Ps,[p3aZGeBC6Le#AA@NZ<*R4PaRRmsF<fo,9JaH.Q1ua?!Yg#ij'r>om4f1(%=!]h&RYOFS=B!F+Q?o\71GOq)(D;P[`;Q7f"!NBkP%L2O80ah9oT50+&AMb[R+YX%Dj9,?JV81]7\Z85bZ<&%&Vn7?6fm=MJLMC:dmk-MegE^0O;N&KJ$F^"5*gJHn;"Z'B]0r:^\7I-hDFnSf0WdqiU5%b%d*GulIOMac`m0QMe>2L9q[>J#1LZ7n(;(hUDDU/$ZGQUhf_`.=m$ODpJ%tHp7)!r^816W>gCe/lm`cL3uFK?*MKBS0OUC[h!M\+RqB@YRn't>nn#@[7-9uEC$R8+4>/U<gGX2fKmd/l?#AqXs58b8O1?;N*r$I_O[tEPXPDn2,m^GN&:,7_=JQoMOi5BZ]Gc-ZI0!hdnq7?PM8&1uiX7`&1l_k4Ppof\FWs1@:$YmO8c9tkM$-2<Lg7n^3I*;$L%B;O@21,O8s3S5/^&^kNHnX?6A=M_GYBC#VSY;T;8.#q>QOHbk$'=B+FQ]'Y<UgTcP@C'?JYROh86ej@uqL+R=gH[U"_N)1CCkM]EkT:0._u&U-dKU03lK9@h`7kdO8[O,!Eg)1bl8,-AJeHTF4/Z&Gb5c+bb%onI>j=`EWVVfRW^DFuYk1Gp.rJ?HD)VKD$#!_<0k@ZQU.LiImtWQpc7j0hRA[/+[J#ZX5B/AU$P%1X2#P3VGF!ELeADEB0oG02UBJGl.W])1J;iU%got[1SN<\8RhKkgi1JWl$&ZIVt]fnMuN`[Js0%J,3Cc>mos*Q/pfdmE)uf_3oOP/^%FV5?2puL-jb`>JAp1b4Ym9n$^b4m[b.U5h*ofOkPT\Ejsf)MnE9Ge]GE0GnlS3J[`hS:&>"eR68r2jpZ/M#tST'fpRRc9,.,b,[D\[7+)D5P"lRZIt9I4Q?6Q4/W!$[6odZ(N[7uNr(,6BEKX'Q0BiVm7V(Fu@i7fBH*fTU`)tH%;dgY@O`Y$=0=+)j3WB8Zr9ATjh-j[]oc`dsX.cPSN[Q5%`S@BpY6i7Plj9NO>YgTUYX%FZUSr5G+"9AQc6HF>1X27%A#0u&3Dt/iSC5m1.m60V%m?O*%d%$-pui#X%M'PdV_AUodf8esZFl(lCu+K:U24$^^S'Rf7<np;lXnoFL[3f@PHF4!$enCanECO0HNji=!^"c=[HY['fP%E/UJjpuohGXFHsUa#FTot]C1WmZmdYlIg;16&gY];fmK&eT*/3ZoVc/$C?V[lUL[;&=ej8&U46oR?Tf!XVEu,g00lf16/gq/9H/=fZaHt)XQ,&M,s74$[-SCB+i^B.M-\A:-)9T`sS60MQ`QmN.q\$B94;90g`0!"kil$[c?CV:A?%#E+7.slnP=M+[9TI)K2AO6j'QISricFk[Df=h-@"*Os3kNY>jr)rdoBY.45L=IdGBhK^5`#aSP__"#Z.AVRWrP^n^EuJ]e*/,</<OEg@Ym*C,!qe4dEF*Q5rRpiT,m2Ra:1/jE^L<I*42Ut%SnP$UhQdC\tXM?.=R]um_XqARkrMZhfr3<q^-],<7^613LCCgP#pb3E`;GHn%mYj@8l\AOUu+uFBb>\AR7LsV[b/W6f\g[:Y*]@4GV)%$+=F?Ope>%fXDYANB"9sa&cK/da]VWihFj"l+[BJ#JCtY%;s:i3h-:V\UG9%[*$>9<J9%*0`)(]?2PT~>endstream
 endobj
 xref
 0 13
 0000000000 65535 f 
-0000000061 00000 n 
-0000000102 00000 n 
-0000000209 00000 n 
-0000000321 00000 n 
-0000000525 00000 n 
-0000000729 00000 n 
-0000000933 00000 n 
-0000001001 00000 n 
-0000001312 00000 n 
-0000001383 00000 n 
-0000003455 00000 n 
-0000005561 00000 n 
+0000000015 00000 n 
+0000000083 00000 n 
+0000000155 00000 n 
+0000000354 00000 n 
+0000006274 00000 n 
+0000006315 00000 n 
+0000006422 00000 n 
+0000006534 00000 n 
+0000006733 00000 n 
+0000012276 00000 n 
+0000012477 00000 n 
+0000017342 00000 n 
 trailer
 <<
-/ID 
-[<6e768a7be3a9604185d4bcbd3ccad28d><6e768a7be3a9604185d4bcbd3ccad28d>]
-% ReportLab generated PDF document -- digest (opensource)
-
-/Info 8 0 R
-/Root 7 0 R
 /Size 13
+/Root 1 0 R
+/Info 12 0 R
+/ID [ <6e768a7be3a9604185d4bcbd3ccad28d> <6e768a7be3a9604185d4bcbd3ccad28d> ]
 >>
 startxref
-7449
+17690
 %%EOF
