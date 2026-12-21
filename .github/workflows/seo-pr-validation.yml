@@ -117,7 +117,10 @@ jobs:
           assert ("allow", "/") in groups.get("OAI-SearchBot", []), "OAI-SearchBot must be allowed"
           assert ("disallow", "/*.pdf$") in groups.get("OAI-SearchBot", []), "OAI-SearchBot must not crawl PDF files"
           assert ("disallow", "/") in groups.get("GPTBot", []), "GPTBot must remain blocked"
-          assert ("disallow", "/") in groups.get("ChatGPT-User", []), "ChatGPT-User preference block unexpectedly changed"
+          assert ("disallow", "/") in groups.get("ClaudeBot", []), "ClaudeBot must remain blocked"
+          for bot in ("ChatGPT-User", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User"):
+              assert ("allow", "/") in groups.get(bot, []), f"{bot} must be allowed"
+              assert ("disallow", "/*.pdf$") in groups.get(bot, []), f"{bot} must not crawl PDF files"
           assert any(line.lower().startswith("sitemap:") for line in text.splitlines()), "Sitemap directive missing"
           print("Crawler access policy checks passed.")
           PY
