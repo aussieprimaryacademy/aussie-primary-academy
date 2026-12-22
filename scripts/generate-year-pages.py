@@ -7,7 +7,7 @@ relevant subject sections so the subject navigation remains meaningful.
 from html import escape
 from pathlib import Path
 import re
-from worksheet_page_paths import page_matches_pdf, page_is_indexable, find_existing_page_for_pdf
+from worksheet_page_paths import page_matches_pdf, page_is_indexable, find_existing_page_for_pdf, is_temporarily_held_pdf, validate_temporary_holds
 
 ROOT = Path(__file__).resolve().parent.parent
 W = ROOT / "worksheets"
@@ -132,6 +132,8 @@ def attach_downloads_to_manual_card(text: str, title: str, pdfs: list[Path]) -> 
 
 def card(p: Path, level: str, i: int, colours: dict[str, str] | None = None,
          pdfs: list[Path] | None = None) -> str:
+    if is_temporarily_held_pdf(p, ROOT):
+        raise RuntimeError(f"ERROR: temporarily held PDF must not be carded: {p.relative_to(ROOT).as_posix()}")
     rel=p.relative_to(ROOT).as_posix()
     subject=subject_for(p)
     title=title_for(p,level,subject)
@@ -215,7 +217,7 @@ def update_foundation(page: Path, folder: Path, level: str):
     extra = []
     for subject in ("Reading", "Writing", "Phonics", "Science"):
         subject_folder = folder / subject.lower()
-        pdfs = sorted((p for p in subject_folder.rglob("*.pdf") if not re.search(r"answer[-_ ]?(?:guide|key)|answerkey", p.name, re.I)), key=lambda p: p.as_posix().lower()) if subject_folder.exists() else []
+        pdfs = sorted((p for p in subject_folder.rglob("*.pdf") if not re.search(r"answer[-_ ]?(?:guide|key)|answerkey", p.name, re.I) and not is_temporarily_held_pdf(p, ROOT)), key=lambda p: p.as_posix().lower()) if subject_folder.exists() else []
         # A PDF already listed in a hand-curated section should not be duplicated.
         pdfs = [p for p in pdfs if p.relative_to(ROOT).as_posix() not in text]
         if not pdfs:
@@ -312,7 +314,7 @@ def update(page: Path, folder: Path, level: str):
     text = "\n".join(cleaned_lines)
     text = re.sub(r"\n[ \t]*\n+(?=</ul>)", "\n", text)
 
-    pdfs = sorted((p for p in folder.rglob("*.pdf") if not re.search(r"answer[-_ ]?(?:guide|key)|answerkey", p.name, re.I)), key=lambda p: p.as_posix().lower()) if folder.exists() else []
+    pdfs = sorted((p for p in folder.rglob("*.pdf") if not re.search(r"answer[-_ ]?(?:guide|key)|answerkey", p.name, re.I) and not is_temporarily_held_pdf(p, ROOT)), key=lambda p: p.as_posix().lower()) if folder.exists() else []
     # The cards remaining in the HTML are manually curated and must be preserved.
     missing = [p for p in pdfs if p.relative_to(ROOT).as_posix() not in text]
 
@@ -404,6 +406,7 @@ def update(page: Path, folder: Path, level: str):
     print(f"{page.name}: worksheet cards refreshed; end-of-year resource cards refreshed")
 
 def main():
+    validate_temporary_holds(ROOT)
     targets=[]
     targets += [(f"year-{n}.html",W/f"year-{n}",f"Year {n}") for n in range(1,7)]
     for name,folder,level in targets:

@@ -212,3 +212,65 @@ def resolve_page_path(
     if base_page.exists():
         return unique_page
     return base_page
+
+# TEMPORARY HOLD (Batch 1, 22 December 2026) -- owner-approved de-promotion.
+# Exact repo-relative PDF paths whose download must NOT be re-added to the
+# catalogue (generate-worksheet-index.py) or year-hub cards
+# (generate-year-pages.py) while the worksheet is being corrected.
+# Rules: exact paths only (no substrings/globs/titles/codes); one line per
+# resource with its removal condition; adding/removing a line needs owner
+# approval. validate_temporary_holds() fails loudly on a typo/missing file
+# so a hold can never silently do nothing. This only stops generator
+# re-promotion: the PDF file/URL stays live, and hand-written download
+# anchors on landing/hub/blog pages must be removed separately -- the
+# generators never strip manual anchors.
+TEMPORARY_HOLD_PDFS = frozenset({
+    # Electrical Circuits: remove when the corrected premium PDF is live at this same filename.
+    "worksheets/year-6/science/year6-electrical-circuits-worksheet-free-printable-australia-colour.pdf",
+    # Year 1 Compare: remove when the owner-approved corrected PDF is live at this same filename.
+    "worksheets/year-1/maths/year-1-maths-compare-length-mass-capacity-duration-ac9m1m01-free-printable.pdf",
+    # Year 1 Measure: remove when the owner-approved corrected PDF is live at this same filename.
+    "worksheets/year-1/maths/year-1-maths-measure-length-uniform-informal-units-ac9m1m02-free-printable.pdf",
+    # STAGED, NOT ACTIVE: NAPLAN Reading -- uncomment only if Plan B/B+ is
+    # triggered (decision point 29 December 2026); remove when corrected PDF is live.
+    # "worksheets/year-5/english/naplan-practice-reading-worksheet-year-5-free-printable-australia.pdf",
+})
+
+
+def is_temporarily_held_pdf(pdf: Path, root: Path, holds=None) -> bool:
+    """True only for an exact TEMPORARY_HOLD_PDFS repo-relative path."""
+    try:
+        relative = Path(pdf).resolve().relative_to(Path(root).resolve()).as_posix()
+    except ValueError:
+        return False
+    return relative in (TEMPORARY_HOLD_PDFS if holds is None else holds)
+
+
+def validate_temporary_holds(root: Path, holds=None) -> tuple:
+    """Fail loudly if any hold path is malformed or its PDF does not exist.
+
+    A typo'd hold would otherwise match nothing and the defective worksheet
+    would silently return to the catalogue/hubs. Generators call this before
+    writing anything. Consequence: deleting a held PDF requires removing its
+    hold line in the same change, or generation stops with this error.
+    """
+    active = TEMPORARY_HOLD_PDFS if holds is None else holds
+    problems = []
+    for relative in sorted(active):
+        parts = Path(relative).parts
+        if (
+            relative != Path(relative).as_posix()
+            or "\\" in relative
+            or ".." in parts
+            or not relative.startswith("worksheets/")
+            or not relative.endswith(".pdf")
+        ):
+            problems.append(f"invalid temporary hold path (exact worksheets/.../*.pdf required): {relative!r}")
+        elif not (Path(root) / relative).is_file():
+            problems.append(f"temporary hold PDF does not exist (typo or deleted file?): {relative}")
+    if problems:
+        raise RuntimeError(
+            "ERROR: temporary hold validation failed; refusing to generate:\n"
+            + "\n".join(problems)
+        )
+    return tuple(sorted(active))
