@@ -12,7 +12,7 @@ from html import escape
 from pathlib import Path
 import json
 import re
-from worksheet_page_paths import page_matches_pdf, page_is_indexable, same_pdf_content, duplicate_pdf_target, find_existing_page_for_pdf
+from worksheet_page_paths import page_matches_pdf, page_is_indexable, same_pdf_content, duplicate_pdf_target, find_existing_page_for_pdf, is_temporarily_held_pdf, validate_temporary_holds
 
 ROOT = Path(__file__).resolve().parent.parent
 WORKSHEETS_DIR = ROOT / "worksheets"
@@ -360,10 +360,15 @@ def update_page(section: str) -> None:
 
 
 def main() -> None:
+    validate_temporary_holds(ROOT)
     candidate_paths = sorted(
         (path for path in WORKSHEETS_DIR.rglob("*.pdf") if path.is_file() and not re.search(r"answer[-_ ]?(?:guide|key)|answerkey", path.name, re.I) and level_and_subject(path.relative_to(WORKSHEETS_DIR))[0] == "Australia"),
         key=lambda path: path.relative_to(ROOT).as_posix().lower(),
     )
+    held_paths = [path for path in candidate_paths if is_temporarily_held_pdf(path, ROOT)]
+    for path in held_paths:
+        print(f"Temporarily held, excluded from catalogue: {path.relative_to(ROOT).as_posix()}")
+    candidate_paths = [path for path in candidate_paths if path not in held_paths]
     paths = []
     for path in candidate_paths:
         _, level, _ = level_and_subject(path.relative_to(WORKSHEETS_DIR))
@@ -389,6 +394,9 @@ def main() -> None:
     update_page(generated_section(paths, colours))
     result = PAGE.read_text(encoding="utf-8")
     data_text = DATA.read_text(encoding="utf-8")
+    for held in validate_temporary_holds(ROOT):
+        if f'"{held}"' in data_text:
+            raise SystemExit(f"ERROR: temporarily held PDF leaked into catalogue: {held}")
     for path in paths:
         rel = path.relative_to(ROOT).as_posix()
         if f'"{rel}"' not in data_text:
