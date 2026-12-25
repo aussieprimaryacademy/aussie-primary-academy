@@ -225,8 +225,6 @@ def resolve_page_path(
 # anchors on landing/hub/blog pages must be removed separately -- the
 # generators never strip manual anchors.
 TEMPORARY_HOLD_PDFS = frozenset({
-    # Electrical Circuits: remove when the corrected premium PDF is live at this same filename.
-    "worksheets/year-6/science/year6-electrical-circuits-worksheet-free-printable-australia-colour.pdf",
     # Year 1 Compare: remove when the owner-approved corrected PDF is live at this same filename.
     "worksheets/year-1/maths/year-1-maths-compare-length-mass-capacity-duration-ac9m1m01-free-printable.pdf",
     # Year 1 Measure: remove when the owner-approved corrected PDF is live at this same filename.
