@@ -5,6 +5,7 @@ and eligible manual worksheet pages receive a module when they do not already ha
 """
 from __future__ import annotations
 
+import argparse
 import importlib.util
 import os
 import re
@@ -76,6 +77,9 @@ SMALL_WORDS = {"a", "an", "and", "at", "for", "in", "of", "on", "or", "the", "to
 
 def tidy_title(title: str) -> str:
     """Remove filename-style noise (curriculum codes, 'Colour', 'Worksheet', 'PDF')."""
+    # Curriculum codes in any case, e.g. AC9E3LA06, Ac9E3La06, AC9S6U03,
+    # AC9M5N04, AC9E1LY11, Foundation AC9MFA01-style, plus legacy ac9xxxxx99.
+    title = re.sub(r"\bac9[a-z]\d[a-z]{1,3}\d{2}\b", "", title, flags=re.I)
     title = re.sub(r"\bac9[a-z]{2,5}\d{2}\b", "", title, flags=re.I)
     title = re.sub(r"^(free printable\s+)?foundation\s+(english|maths|science|hass|health|the arts|technologies)\s+", "", title, flags=re.I)
     title = re.sub(r"^(free printable|free)\s+", "", title, flags=re.I)
@@ -125,10 +129,10 @@ def select_related_candidates(current: dict[str, str], candidates: list[dict[str
         ranked.append((same_subject, overlap, candidate["title"].lower(), candidate))
 
     same_subject = [item for item in ranked if item[0]]
-    # HPE, Wellbeing and Transition are curated cross-curricular resource groups.
-    # Never fill a sparse group with unrelated English/Maths/Science links.
-    strict_subject = current["subject"] in {"HPE", "Wellbeing", "Transition"}
-    chosen_pool = same_subject if strict_subject or len(same_subject) >= 2 else ranked
+    # Strict same-subject (owner decision 26 Dec 2026): never fill a sparse
+    # group with other-subject cards under a subject heading. A group with
+    # 0-1 same-subject candidates simply gets 0-1 cards (or no module).
+    chosen_pool = same_subject
     return [item[3] for item in sorted(
         chosen_pool, key=lambda item: (not item[0], -item[1], item[2])
     )[:4]]
@@ -141,8 +145,12 @@ def build_related_section(current: dict[str, str], candidates: list[dict[str, st
 
     label = f'{current["level"]} {current["subject"]}'
     cards = []
+    seen_targets = {canonical_target(current["page"]), current["page"]}
     for item in chosen:
         target_page = canonical_target(item["page"])
+        if target_page in seen_targets:
+            continue
+        seen_targets.add(target_page)
         shown_title = clean_page_title(target_page, item["title"])
         target = ROOT / target_page
         source = ROOT / current["page"]
@@ -153,6 +161,8 @@ def build_related_section(current: dict[str, str], candidates: list[dict[str, st
             f'<p>{escape(item["level"])} · {escape(item["subject"])} · Free printable PDF</p>'
             '</article>'
         )
+    if not cards:
+        return ""
     return (
         f'{START}\n'
         '<section class="section related-worksheets" aria-labelledby="related-worksheets-heading">'
@@ -165,7 +175,10 @@ def build_related_section(current: dict[str, str], candidates: list[dict[str, st
     )
 
 
-def main() -> int:
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--dry-run', action='store_true', help='Report changes without writing files')
+    args = parser.parse_args(argv)
     if not PDF_ROOT.exists() or not PAGES_ROOT.exists():
         print("Worksheet or page directory not found; nothing to update.")
         return 0
@@ -202,10 +215,15 @@ def main() -> int:
         has_unmanaged_related = (
             "related-worksheets" in content.lower()
             or re.search(
-                r"<h[2-4][^>]*>\s*Related Worksheets\s*</h[2-4]>", content, re.I
+                # Any curated related heading, e.g. "Related Year 6 Maths
+                # Worksheets", "Related writing worksheets", "You may also like".
+                # Dry-run 26 Dec 2026: exact-match guard missed all 62 such
+                # pages and would have added a duplicate second section.
+                r"<h[2-4][^>]*>\s*(?:Related\b[^<]*|You may also like[^<]*)\s*</h[2-4]>",
+                content, re.I,
             )
         )
-        if not generated and has_unmanaged_related and START not in content:
+        if has_unmanaged_related and START not in content:
             skipped += 1
             continue
         section = build_related_section(meta, candidates)
@@ -222,7 +240,10 @@ def main() -> int:
                 continue
             updated = content.replace("</main>", section + "\n</main>", 1)
         if updated != content:
-            page.write_text(updated, encoding="utf-8")
+            if args.dry_run:
+                print(f"DRY-RUN would update: {meta['page']}")
+            else:
+                page.write_text(updated, encoding="utf-8")
             changed += 1
 
     print(
