@@ -12,6 +12,7 @@ sys.modules[SPEC.name] = GENERATOR
 SPEC.loader.exec_module(GENERATOR)
 attach_downloads_to_manual_card = GENERATOR.attach_downloads_to_manual_card
 group_pdf_paths = GENERATOR.group_pdf_paths
+pdf_download_link = GENERATOR.pdf_download_link
 
 
 class YearPageWorksheetCardTests(unittest.TestCase):
@@ -55,6 +56,33 @@ class YearPageWorksheetCardTests(unittest.TestCase):
         self.assertIn(standard.as_posix(), updated)
         self.assertIn("Download Standard PDF", updated)
         self.assertEqual(updated.count("<h3>Adding Decimals</h3>"), 1)
+
+    def test_single_pdf_download_label_is_not_doubled(self):
+        link = pdf_download_link(
+            Path("worksheets/year-4/maths/year-4-maths-angles-worksheet.pdf")
+        )
+
+        self.assertIn("⬇ Download PDF</a>", link)
+        self.assertNotIn("Download Download", link)
+
+    def test_multiple_colour_pdf_download_label(self):
+        link = pdf_download_link(
+            Path(
+                "worksheets/year-4/maths/"
+                "year-4-maths-angles-worksheet-free-printable-colour.pdf"
+            ),
+            multiple=True,
+        )
+
+        self.assertIn("⬇ Download Colour PDF</a>", link)
+
+    def test_multiple_standard_pdf_download_label(self):
+        link = pdf_download_link(
+            Path("worksheets/year-4/maths/year-4-maths-angles-worksheet.pdf"),
+            multiple=True,
+        )
+
+        self.assertIn("⬇ Download Standard PDF</a>", link)
 
 
 if __name__ == "__main__":

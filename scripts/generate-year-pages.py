@@ -97,7 +97,7 @@ def pdf_download_link(p: Path, multiple: bool = False) -> str:
     if multiple:
         label = "Colour PDF" if ("colour" in stem or "color" in stem) else "Standard PDF"
     else:
-        label = "Download PDF"
+        label = "PDF"
     return (
         f'<a class="btn btn-primary btn-sm" href="{escape(rel,quote=True)}" download>'
         f'⬇ Download {label}</a>'
