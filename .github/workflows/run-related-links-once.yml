@@ -1,0 +1,34 @@
+name: Run related links once
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  related-links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run related-links script
+        run: python scripts/add-related-worksheet-links.py
+      - name: Guard changed files
+        run: |
+          git diff --stat
+          CHANGED=$(git diff --name-only)
+          COUNT=$(printf '%s\n' "$CHANGED" | grep -c . || true)
+          echo "Changed files: $COUNT"
+          if [ "$COUNT" -gt 450 ]; then echo "Too many changed files"; exit 1; fi
+          NONPAGES=$(printf '%s\n' "$CHANGED" | grep -v '^pages/' | grep . || true)
+          if [ -n "$NONPAGES" ]; then echo "Non-pages files changed:"; echo "$NONPAGES"; exit 1; fi
+      - name: Commit and push
+        run: |
+          if git diff --quiet; then echo "No changes"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add pages/
+          git commit -m "Refresh related worksheet links (strict same-subject)"
+          git push
