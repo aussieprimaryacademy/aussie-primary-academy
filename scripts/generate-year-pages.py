@@ -138,7 +138,12 @@ def card(p: Path, level: str, i: int, colours: dict[str, str] | None = None,
     subject=subject_for(p)
     title=title_for(p,level,subject)
     code=(re.search(r"ac9[a-z0-9]+",p.stem,re.I) or [None])[0]
-    badge=f"{code.upper()} · Australian Curriculum V9.0" if code else "Free printable PDF"
+    # Verified badge overrides: filename codes that are wrong/nonexistent must not become badges.
+    BADGE_OVERRIDES={"ac9e6ly10":"AC9E6LY09","ac9e6la07":"Supplementary","ac9s2u04":"Supplementary"}
+    if code and code.lower() in BADGE_OVERRIDES:
+        badge=BADGE_OVERRIDES[code.lower()] + (" · Australian Curriculum V9.0" if BADGE_OVERRIDES[code.lower()]!="Supplementary" else "")
+    else:
+        badge=f"{code.upper()} · Australian Curriculum V9.0" if code else "Free printable PDF"
     tag=f"{subject} · Free PDF"
     description=f"Printable {level} {subject} practice worksheet."
     stem=p.stem.lower()
