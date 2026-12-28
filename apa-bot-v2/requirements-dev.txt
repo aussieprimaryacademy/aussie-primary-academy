@@ -1,0 +1,2 @@
+# Development-only dependency for JSON Schema Draft 2020-12 validation.
+jsonschema>=4.23,<5

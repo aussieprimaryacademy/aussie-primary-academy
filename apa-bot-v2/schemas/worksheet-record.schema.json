@@ -1,0 +1,720 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aussieprimaryacademy.github.io/aussie-primary-academy/apa-bot-v2/schemas/worksheet-record.schema.json",
+  "title": "APA Bot V2 Worksheet Record",
+  "description": "Evidence-led record for one APA individual worksheet resource. Draft contract; unknown facts must remain null or pending.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "resource_id",
+    "record_status",
+    "identity",
+    "curriculum",
+    "learning",
+    "assets",
+    "worksheet_content",
+    "progression",
+    "differentiation",
+    "page_content",
+    "seo",
+    "qa",
+    "publication"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "resource_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "minLength": 5
+    },
+    "record_status": {
+      "enum": [
+        "draft",
+        "review",
+        "blocked",
+        "approved"
+      ]
+    },
+    "identity": {
+      "$ref": "#/$defs/identity"
+    },
+    "curriculum": {
+      "$ref": "#/$defs/curriculum"
+    },
+    "learning": {
+      "$ref": "#/$defs/learning"
+    },
+    "assets": {
+      "$ref": "#/$defs/assets"
+    },
+    "worksheet_content": {
+      "$ref": "#/$defs/worksheetContent"
+    },
+    "progression": {
+      "$ref": "#/$defs/progression"
+    },
+    "differentiation": {
+      "$ref": "#/$defs/differentiation"
+    },
+    "page_content": {
+      "$ref": "#/$defs/pageContent"
+    },
+    "seo": {
+      "$ref": "#/$defs/seo"
+    },
+    "qa": {
+      "$ref": "#/$defs/qa"
+    },
+    "publication": {
+      "$ref": "#/$defs/publication"
+    }
+  },
+  "$defs": {
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "evidence"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "pending",
+            "verified",
+            "failed",
+            "not_applicable"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "reviewed_by": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reviewed_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_type",
+        "reference",
+        "claim"
+      ],
+      "properties": {
+        "source_type": {
+          "enum": [
+            "source_pdf",
+            "existing_page",
+            "official_curriculum",
+            "owner_input",
+            "automated_check",
+            "other"
+          ]
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "claim": {
+          "type": "string",
+          "minLength": 1
+        },
+        "page": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "checked_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      }
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "slug",
+        "year_level",
+        "subject",
+        "strand",
+        "topic",
+        "region",
+        "language"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "year_level": {
+          "enum": [
+            "Foundation",
+            "Year 1",
+            "Year 2",
+            "Year 3",
+            "Year 4",
+            "Year 5",
+            "Year 6"
+          ]
+        },
+        "subject": {
+          "enum": [
+            "English",
+            "Mathematics",
+            "Science",
+            "HASS",
+            "Other"
+          ]
+        },
+        "strand": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "topic": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "region": {
+          "const": "Australia"
+        },
+        "language": {
+          "const": "en-AU"
+        }
+      }
+    },
+    "curriculum": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "framework",
+        "version",
+        "codes",
+        "code_verification",
+        "alignment_verification",
+        "disclaimer_required"
+      ],
+      "properties": {
+        "framework": {
+          "const": "Australian Curriculum"
+        },
+        "version": {
+          "const": "9.0"
+        },
+        "codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^AC9[A-Z0-9]+$"
+          },
+          "uniqueItems": true
+        },
+        "code_verification": {
+          "$ref": "#/$defs/verification"
+        },
+        "alignment_verification": {
+          "$ref": "#/$defs/verification"
+        },
+        "descriptor": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "disclaimer_required": {
+          "const": true
+        }
+      }
+    },
+    "learning": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "learning_intentions",
+        "success_criteria",
+        "skills",
+        "vocabulary",
+        "verification"
+      ],
+      "properties": {
+        "learning_intentions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "success_criteria": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "skills": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "vocabulary": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "misconceptions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "verification": {
+          "$ref": "#/$defs/verification"
+        }
+      }
+    },
+    "assets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pdf_path",
+        "preview_path",
+        "file_size_bytes",
+        "page_count",
+        "sha256",
+        "integrity_verification",
+        "preview_verification",
+        "answer_key"
+      ],
+      "properties": {
+        "pdf_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "preview_path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "file_size_bytes": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "page_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "integrity_verification": {
+          "$ref": "#/$defs/verification"
+        },
+        "preview_verification": {
+          "$ref": "#/$defs/verification"
+        },
+        "answer_key": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "present",
+            "page_numbers",
+            "verification"
+          ],
+          "properties": {
+            "present": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "page_numbers": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "verification": {
+              "$ref": "#/$defs/verification"
+            }
+          }
+        }
+      }
+    },
+    "worksheetContent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "question_count",
+        "question_types",
+        "sample_questions",
+        "content_verification"
+      ],
+      "properties": {
+        "question_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "question_types": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "sample_questions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "content_verification": {
+          "$ref": "#/$defs/verification"
+        }
+      }
+    },
+    "progression": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "prerequisites",
+        "next_skills",
+        "related_resource_ids",
+        "verification"
+      ],
+      "properties": {
+        "prerequisites": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "next_skills": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "related_resource_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "uniqueItems": true
+        },
+        "verification": {
+          "$ref": "#/$defs/verification"
+        }
+      }
+    },
+    "differentiation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "support",
+        "core",
+        "extension",
+        "verification"
+      ],
+      "properties": {
+        "support": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "core": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "extension": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "verification": {
+          "$ref": "#/$defs/verification"
+        }
+      }
+    },
+    "pageContent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "description",
+        "teacher_notes",
+        "parent_notes",
+        "faqs",
+        "source_claims_verification"
+      ],
+      "properties": {
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "teacher_notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "parent_notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "faqs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "question",
+              "answer",
+              "verification"
+            ],
+            "properties": {
+              "question": {
+                "type": "string"
+              },
+              "answer": {
+                "type": "string"
+              },
+              "verification": {
+                "$ref": "#/$defs/verification"
+              }
+            }
+          }
+        },
+        "source_claims_verification": {
+          "$ref": "#/$defs/verification"
+        }
+      }
+    },
+    "seo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "meta_description",
+        "canonical_url",
+        "indexability",
+        "verification"
+      ],
+      "properties": {
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "meta_description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "canonical_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "indexability": {
+          "enum": [
+            "pending",
+            "indexable",
+            "noindex",
+            "blocked"
+          ]
+        },
+        "verification": {
+          "$ref": "#/$defs/verification"
+        }
+      }
+    },
+    "qa": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "overall_status",
+        "checks",
+        "reviewer",
+        "reviewed_at"
+      ],
+      "properties": {
+        "overall_status": {
+          "enum": [
+            "PASS",
+            "REVIEW",
+            "BLOCKED",
+            "NOT_RUN"
+          ]
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "check_id",
+              "status",
+              "severity",
+              "evidence",
+              "message",
+              "next_action"
+            ],
+            "properties": {
+              "check_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "status": {
+                "enum": [
+                  "PASS",
+                  "REVIEW",
+                  "BLOCKED",
+                  "NOT_RUN"
+                ]
+              },
+              "severity": {
+                "enum": [
+                  "critical",
+                  "major",
+                  "advisory"
+                ]
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "message": {
+                "type": "string"
+              },
+              "next_action": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "reviewer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reviewed_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      }
+    },
+    "publication": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "release_status",
+        "version",
+        "created_at",
+        "updated_at",
+        "owner_approved"
+      ],
+      "properties": {
+        "release_status": {
+          "enum": [
+            "not_approved",
+            "ready_for_owner_review",
+            "approved",
+            "published",
+            "rejected"
+          ]
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "created_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "updated_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "owner_approved": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}
