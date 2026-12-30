@@ -75,4 +75,45 @@ Allow: /
 User-agent: DuckDuckBot
 Allow: /
 
+# Block SEO / data-scraping bots (no traffic benefit to APA)
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /
+
+User-agent: PetalBot
+Disallow: /
+
+User-agent: DataForSeoBot
+Disallow: /
+
+User-agent: BLEXBot
+Disallow: /
+
+User-agent: MegaIndex
+Disallow: /
+
+User-agent: ZoominfoBot
+Disallow: /
+
+User-agent: SerpstatBot
+Disallow: /
+
+# Allow social / referral crawlers that bring visitors
+User-agent: Pinterestbot
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: LinkedInBot
+Allow: /
+
 Sitemap: https://aussieprimaryacademy.github.io/aussie-primary-academy/sitemap.xml
