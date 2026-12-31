@@ -134,7 +134,8 @@ class EndOfYearPageTests(unittest.TestCase):
         self.assertIn("Holiday Learning", hub)
         sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
         self.assertEqual(sitemap.count("https://aussieprimaryacademy.github.io/aussie-primary-academy/end-of-year.html"), 1)
-        self.assertIn("Finish the School Year Strong", (ROOT / "index.html").read_text(encoding="utf-8"))
+        # Homepage is seasonal (January/Term 1 design approved 30 Dec 2026),
+        # so End-of-Year discoverability is via hub, year pages and catalogue.
         catalogue = (ROOT / "worksheets.html").read_text(encoding="utf-8")
         self.assertIn('id="end-of-year-filter"', catalogue)
         entries = json.loads((ROOT / "catalogue-data.json").read_text(encoding="utf-8"))
